@@ -23,9 +23,9 @@ import { HeaderComponent } from './layout/header/header.component';
     
     <ng-template #mainContent>
       <app-header></app-header>
-      <div class="main-content">
+      <main id="main-content" class="main-content" tabindex="-1">
         <router-outlet></router-outlet>
-      </div>
+      </main>
     </ng-template>
   `,
   styles: [`
@@ -35,7 +35,8 @@ import { HeaderComponent } from './layout/header/header.component';
       left: 0;
       right: 0;
       bottom: 0;
-      background: rgba(255, 255, 255, 0.9);
+      background: var(--scrim);
+      backdrop-filter: blur(20px) saturate(180%);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -46,14 +47,18 @@ import { HeaderComponent } from './layout/header/header.component';
 
     .loading-text {
       margin: 0;
-      color: #666;
+      color: var(--text-secondary);
       font-size: 16px;
     }
 
     .main-content {
+      display: block;
       padding-top: 80px;
       min-height: 100vh;
     }
+
+    /* Destino de foco tras navegar (lectores de pantalla); sin anillo visible */
+    .main-content:focus { outline: none; }
 
     @media (max-width: 480px) {
       .main-content {

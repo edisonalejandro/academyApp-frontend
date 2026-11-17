@@ -4,7 +4,7 @@
 
 .dashboard-container {
   min-height: calc(100vh - 80px);
-  background: linear-gradient(135deg, #2d5a3d 0%, #3d7a4d 100%);
+  background: var(--page-bg);
   margin-top: 80px;
   padding-bottom: 4rem;
 }
@@ -19,6 +19,7 @@
   text-align: center;
   color: white;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
   animation: fadeInDown 0.6s ease-out;
 }
 
@@ -92,13 +93,14 @@
 }
 
 .stat-card {
-  background: white;
+  background: var(--surface);
   border-radius: 20px;
   padding: 2rem;
   display: flex;
   align-items: center;
   gap: 1.5rem;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
   transition: all 0.3s ease;
   cursor: pointer;
   position: relative;
@@ -115,9 +117,11 @@
   background: linear-gradient(90deg, var(--stat-color-start), var(--stat-color-end));
 }
 
-.stat-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+@media (hover: hover) {
+  .stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+  }
 }
 
 .stat-card.stat-primary {
@@ -161,14 +165,14 @@
 .stat-number {
   font-size: 2rem;
   font-weight: 800;
-  color: #2d3748;
+  color: var(--text-primary);
   line-height: 1;
   margin-bottom: 0.5rem;
 }
 
 .stat-label {
   font-size: 0.95rem;
-  color: #718096;
+  color: var(--text-muted);
   font-weight: 600;
 }
 
@@ -183,12 +187,12 @@
 .section-title {
   font-size: 1.8rem;
   font-weight: 700;
-  color: white;
+  color: var(--text-primary);
   margin: 0 0 2rem 0;
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  text-shadow: none;
 }
 
 .section-title mat-icon {
@@ -213,15 +217,15 @@
   overflow: hidden;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  box-shadow: var(--shadow-sm);
   position: relative;
-  background: white;
+  background: var(--surface);
   border: none !important;
 }
 
 .action-card:hover {
   transform: translateY(-10px) scale(1.02);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--shadow-lg);
 }
 
 .card-gradient {
@@ -302,14 +306,14 @@
 .card-title {
   font-size: 1.3rem;
   font-weight: 700;
-  color: #2d3748;
+  color: var(--text-primary);
   margin: 0 0 0.5rem 0;
   line-height: 1.3;
 }
 
 .card-description {
   font-size: 0.95rem;
-  color: #718096;
+  color: var(--text-muted);
   margin: 0;
   font-weight: 500;
 }
@@ -524,15 +528,15 @@
 .alert-chip mat-icon { font-size: 1.1rem; width: 1.1rem; height: 1.1rem; }
 
 .alert-warn {
-  background: #fff3e0;
-  color: #e65100;
-  border: 1px solid #ffcc80;
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+  border: 1px solid var(--color-warning-border);
 }
 
 .alert-error {
-  background: #fce4ec;
-  color: #c62828;
-  border: 1px solid #ef9a9a;
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+  border: 1px solid var(--color-danger-border);
 }
 
 /* ========================================
@@ -546,8 +550,10 @@
 }
 
 .upcoming-list {
-  background: rgba(255,255,255,0.1);
-  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  border-radius: var(--radius-lg);
   overflow: hidden;
 }
 
@@ -556,18 +562,31 @@
   align-items: center;
   gap: 12px;
   padding: 12px 16px;
-  border-bottom: 1px solid rgba(255,255,255,0.15);
-  color: white;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-primary);
 }
 
 .upcoming-item:last-child { border-bottom: none; }
 
-.upcoming-icon { color: rgba(255,255,255,0.7); font-size: 1.2rem; width: 1.2rem; height: 1.2rem; }
+.upcoming-icon { color: var(--text-muted); font-size: 1.2rem; width: 1.2rem; height: 1.2rem; }
 
 .upcoming-info { flex: 1; min-width: 0; }
 
 .upcoming-name { font-weight: 600; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-.upcoming-date { font-size: 0.8rem; color: rgba(255,255,255,0.7); display: block; }
+.upcoming-date { font-size: 0.8rem; color: var(--text-muted); display: block; }
 
-.upcoming-teacher { font-size: 0.8rem; color: rgba(255,255,255,0.7); white-space: nowrap; }
+.upcoming-teacher { font-size: 0.8rem; color: var(--text-muted); white-space: nowrap; }
+
+/* Movimiento reducido: entradas solo con fundido, sin saludo en bucle */
+@media (prefers-reduced-motion: reduce) {
+  .welcome-header,
+  .welcome-title,
+  .welcome-subtitle,
+  .stats-section,
+  .actions-section { animation-name: dashFade; }
+  .welcome-icon { animation: none; }
+  .stat-card:hover,
+  .action-card:hover { transform: none; }
+}
+@keyframes dashFade { from { opacity: 0; } }

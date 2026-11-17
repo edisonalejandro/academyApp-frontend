@@ -101,12 +101,24 @@ export class HomeComponent implements OnInit {
   isMuted = true;
   readonly DEFAULT_VOLUME = 20; // % — si el video llega a sonar, nunca a todo volumen
   volumePercent = this.DEFAULT_VOLUME;
+  /** El usuario pidió menos movimiento: sin escalado del hero ni autoplay. */
+  private reduceMotion = false;
 
   @HostListener('window:scroll')
   onScroll(): void {
     if (!isPlatformBrowser(this.platformId)) return;
     const scrollY = window.scrollY;
     const progress = Math.min(Math.max(scrollY / this.SCROLL_ZONE, 0), 1);
+
+    if (this.reduceMotion) {
+      // Solo fundidos (no vestibulares): el video no se achica ni se redondea
+      this.videoScale = 1;
+      this.videoBorderRadius = 0;
+      this.scrollIndicatorOpacity = Math.max(0, 1 - progress * 5);
+      this.heroBannerOpacity = Math.min(Math.max((progress - 0.25) / 0.75, 0), 1);
+      this.videoOpacity = Math.max(0, 1 - Math.max((progress - 0.75) / 0.25, 0));
+      return;
+    }
 
     // Escala de 1 → 0.38 (achica el video)
     this.videoScale = 1 - progress * 0.62;
@@ -127,10 +139,18 @@ export class HomeComponent implements OnInit {
   ngOnInit(): void {
     // Garantiza que el video arranque siempre silenciado al entrar al home
     if (isPlatformBrowser(this.platformId)) {
+      this.reduceMotion = typeof window.matchMedia === 'function'
+        && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
       setTimeout(() => {
         if (this.heroVideoRef?.nativeElement) {
           this.heroVideoRef.nativeElement.muted = true;
           this.isMuted = true;
+          // Movimiento reducido: el video queda en pausa; se puede reproducir con el botón
+          if (this.reduceMotion) {
+            this.heroVideoRef.nativeElement.pause();
+            this.isPaused = true;
+          }
           // Si por cualquier vía llega a activarse el audio, que nunca sea a todo volumen
           this.heroVideoRef.nativeElement.volume = this.DEFAULT_VOLUME / 100;
         }

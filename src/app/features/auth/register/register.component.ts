@@ -244,7 +244,11 @@ import { RegisterRequest } from '../../../core/models';
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, #2d5a3d 0%, #3d7a4d 100%);
+      /* Fondo sereno: resplandor de marca muy difuso sobre el fondo de página */
+      background:
+        radial-gradient(60rem 40rem at 10% -10%, color-mix(in srgb, var(--brand-green) 28%, transparent), transparent 60%),
+        radial-gradient(50rem 36rem at 110% 110%, color-mix(in srgb, var(--brand-gold) 18%, transparent), transparent 60%),
+        var(--page-bg);
       padding: 20px;
     }
 
@@ -255,8 +259,9 @@ import { RegisterRequest } from '../../../core/models';
 
     .register-card {
       padding: 24px;
-      border-radius: 16px;
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      border-radius: var(--radius-xl) !important;
+      border: 1px solid var(--border) !important;
+      box-shadow: var(--shadow-lg) !important;
     }
 
     .register-header {
@@ -277,7 +282,7 @@ import { RegisterRequest } from '../../../core/models';
       font-size: 32px;
       width: 32px;
       height: 32px;
-      color: #2d5a3d;
+      color: var(--brand-green-text);
     }
 
     .register-form {
@@ -299,8 +304,8 @@ import { RegisterRequest } from '../../../core/models';
       margin: 0;
       font-size: 16px;
       font-weight: 500;
-      color: #333;
-      border-bottom: 1px solid #e0e0e0;
+      color: var(--text-primary);
+      border-bottom: 1px solid var(--border);
       padding-bottom: 8px;
     }
 

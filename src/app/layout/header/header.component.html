@@ -37,6 +37,23 @@
 
     <!-- Botones de acción -->
     <div class="action-buttons">
+      <button
+        type="button"
+        class="theme-toggle"
+        (click)="theme.toggle()"
+        [attr.aria-label]="theme.scheme() === 'dark' ? 'Cambiar a modo día' : 'Cambiar a modo noche'"
+        [attr.title]="theme.scheme() === 'dark' ? 'Modo día' : 'Modo noche'"
+      >
+        <span class="theme-toggle__icons">
+          <svg class="theme-toggle__icon theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2"/>
+            <path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/>
+          </svg>
+          <svg class="theme-toggle__icon theme-toggle__moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.2 14.6A8.5 8.5 0 0 1 9.4 3.8a.6.6 0 0 0-.8-.7A9.5 9.5 0 1 0 20.9 15.4a.6.6 0 0 0-.7-.8z"/>
+          </svg>
+        </span>
+      </button>
       @if (authService.isAuthenticated()) {
         <span class="user-greeting">
           Hola, {{ authService.currentUser()?.firstName || 'Usuario' }}
@@ -55,7 +72,15 @@
     </div>
 
     <!-- Botón menú móvil -->
-    <button class="menu-toggle" (click)="toggleMenu()" [class.active]="isMenuOpen">
+    <button
+      type="button"
+      class="menu-toggle"
+      (click)="toggleMenu()"
+      [class.active]="isMenuOpen"
+      [attr.aria-expanded]="isMenuOpen"
+      aria-controls="mobile-menu"
+      [attr.aria-label]="isMenuOpen ? 'Cerrar menú' : 'Abrir menú'"
+    >
       <span class="hamburger"></span>
       <span class="hamburger"></span>
       <span class="hamburger"></span>
@@ -63,7 +88,7 @@
   </div>
 
   <!-- Menú móvil -->
-  <div class="mobile-menu" [class.open]="isMenuOpen">
+  <div id="mobile-menu" class="mobile-menu" [class.open]="isMenuOpen">
     <nav class="mobile-nav">
       <a routerLink="/" (click)="closeMenu()" class="mobile-nav-link">
         <svg class="icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -93,6 +118,18 @@
         Contacto
       </a>
       <div class="mobile-actions">
+        <button type="button" class="mobile-theme-toggle theme-toggle" (click)="theme.toggle()">
+          <span class="theme-toggle__icons">
+            <svg class="theme-toggle__icon theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2"/>
+            <path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/>
+          </svg>
+          <svg class="theme-toggle__icon theme-toggle__moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.2 14.6A8.5 8.5 0 0 1 9.4 3.8a.6.6 0 0 0-.8-.7A9.5 9.5 0 1 0 20.9 15.4a.6.6 0 0 0-.7-.8z"/>
+          </svg>
+          </span>
+          {{ theme.scheme() === 'dark' ? 'Modo día' : 'Modo noche' }}
+        </button>
         @if (authService.isAuthenticated()) {
           <div class="mobile-user-info">
             <span class="mobile-user-greeting">Hola, {{ authService.currentUser()?.firstName || 'Usuario' }}</span>

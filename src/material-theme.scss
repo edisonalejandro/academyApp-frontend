@@ -1,0 +1,45 @@
+// Tema de Angular Material (M3) que sigue al `color-scheme` de la página.
+// `theme-type: color-scheme` emite los tokens --mat-sys-* con light-dark(),
+// así el modo día/noche de styles.css también cambia los componentes Material.
+@use '@angular/material' as mat;
+
+html {
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$green-palette,
+        tertiary: mat.$orange-palette,
+        theme-type: color-scheme,
+      ),
+      typography: (
+        plain-family: var(--font-text),
+        brand-family: var(--font-display),
+      ),
+      density: 0,
+    ),
+    $overrides: (
+      // Alinear Material con los tokens de marca (definidos en styles.css)
+      primary: var(--brand-green),
+      on-primary: #ffffff,
+      primary-container: var(--brand-green-light),
+      on-primary-container: var(--brand-green-text),
+      background: var(--page-bg),
+      on-background: var(--text-primary),
+      surface: var(--surface),
+      on-surface: var(--text-primary),
+      on-surface-variant: var(--text-secondary),
+      surface-container-lowest: var(--surface),
+      surface-container-low: var(--surface),
+      surface-container: var(--surface),
+      surface-container-high: var(--surface-raised),
+      surface-container-highest: var(--surface-raised),
+      outline: var(--border-strong),
+      outline-variant: var(--border),
+      corner-extra-small: 6px,
+      corner-small: 10px,
+      corner-medium: 14px,
+      corner-large: 20px,
+      corner-extra-large: 28px,
+    )
+  );
+}

@@ -3,55 +3,87 @@
    Design tokens, shared utilities, Material overrides
    ============================================================= */
 
-/* ---- Google Fonts ---- */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-
-/* ---- CSS Custom Properties (design tokens) ---- */
+/* ---- Modo día / noche ----
+   `color-scheme: light dark` = seguir al sistema operativo. El interruptor
+   del header escribe "light" o "dark" en <meta name="color-scheme"> y estas
+   reglas lo reflejan en CSS, así todos los light-dark() de abajo cambian solos. */
 :root {
-  /* Brand */
+  color-scheme: light dark;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+/* ---- CSS Custom Properties (design tokens) ----
+   Las variables con light-dark() se resuelven en el elemento que las usa,
+   así una zona con `color-scheme: dark` (p. ej. sobre un video) recibe
+   automáticamente la versión oscura de cada token. */
+:root {
+  /* Tipografía del sistema (SF Pro en Apple, Segoe UI en Windows) */
+  --font-text:    system-ui, -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --font-display: system-ui, -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+
+  /* Brand — los rellenos se mantienen; el texto de marca se aclara en oscuro
+     para conservar contraste (el dorado #c8973a sobre blanco no llega a 3:1). */
   --brand-green:         #2d5a3d;
   --brand-green-hover:   #3a7050;
-  --brand-green-light:   #e8f5ed;
+  --brand-green-light:   light-dark(#e6f2ea, rgb(111 191 138 / 0.14));
+  --brand-green-text:    light-dark(#2d5a3d, #8fd3a6);
   --brand-green-glow:    rgba(45, 90, 61, 0.18);
   --brand-gold:          #c8973a;
-  --brand-gold-light:    #fdf3e0;
+  --brand-gold-light:    light-dark(#fbf1df, rgb(224 178 90 / 0.14));
+  --brand-gold-text:     light-dark(#8a6420, #e0b25a);
+  --brand-gold-text-strong: light-dark(#6f4f17, #f3c97a);
 
-  /* App shell (management pages) */
-  --page-bg:             #f0f3f1;       /* subtle green tint */
-  --surface:             #ffffff;
-  --surface-alt:         #f7faf8;
-  --border:              rgba(0, 0, 0, 0.08);
-  --border-strong:       rgba(0, 0, 0, 0.14);
+  /* Superficies (estilo Apple: gris cálido muy claro / negro profundo) */
+  --page-bg:             light-dark(#f5f5f7, #0b0d0c);
+  --surface:             light-dark(#ffffff, #151917);
+  --surface-alt:         light-dark(#f9faf9, #1a1f1c);
+  --surface-raised:      light-dark(#ffffff, #1f2522);
+  --border:              light-dark(rgb(0 0 0 / 0.07), rgb(255 255 255 / 0.08));
+  --border-strong:       light-dark(rgb(0 0 0 / 0.13), rgb(255 255 255 / 0.16));
+  --scrim:               light-dark(rgb(255 255 255 / 0.85), rgb(11 13 12 / 0.85));
 
   /* Text */
-  --text-primary:        #1a2e20;       /* very dark green-black */
-  --text-secondary:      #4a6352;
-  --text-muted:          #7a9484;
+  --text-primary:        light-dark(#1d1d1f, #f5f5f7);
+  --text-secondary:      light-dark(#4a524d, #b4bcb7);
+  --text-muted:          light-dark(#6a736e, #8c958f);
 
-  /* Actions */
-  --color-success:       #16a34a;
-  --color-warning:       #d97706;
-  --color-danger:        #dc2626;
-  --color-info:          #0284c7;
-  --color-success-bg:    #f0fdf4;
-  --color-warning-bg:    #fffbeb;
-  --color-danger-bg:     #fef2f2;
-  --color-info-bg:       #eff6ff;
+  /* Estados */
+  --color-success:       light-dark(#15803d, #4ade80);
+  --color-warning:       light-dark(#b45309, #fbbf24);
+  --color-danger:        light-dark(#dc2626, #f87171);
+  --color-info:          light-dark(#0369a1, #38bdf8);
+  --color-success-bg:    light-dark(#f0fdf4, rgb(74 222 128 / 0.12));
+  --color-warning-bg:    light-dark(#fffbeb, rgb(251 191 36 / 0.12));
+  --color-danger-bg:     light-dark(#fef2f2, rgb(248 113 113 / 0.12));
+  --color-info-bg:       light-dark(#eff6ff, rgb(56 189 248 / 0.12));
+  --color-warning-border: light-dark(#fde68a, rgb(251 191 36 / 0.3));
+  --color-danger-border:  light-dark(#fecaca, rgb(248 113 113 / 0.3));
+  --color-info-border:    light-dark(#bfdbfe, rgb(56 189 248 / 0.3));
 
   /* Layout */
   --header-height:       80px;
   --page-padding:        28px;
   --content-max:         1280px;
-  --radius-sm:           8px;
-  --radius-md:           12px;
-  --radius-lg:           16px;
-  --radius-xl:           24px;
+  --radius-sm:           10px;
+  --radius-md:           14px;
+  --radius-lg:           20px;
+  --radius-xl:           28px;
+  --radius-pill:         999px;
 
-  /* Shadows */
-  --shadow-sm:           0 1px 3px rgba(0,0,0,0.07), 0 1px 2px rgba(0,0,0,0.05);
-  --shadow-md:           0 4px 12px rgba(0,0,0,0.09), 0 2px 6px rgba(0,0,0,0.06);
-  --shadow-lg:           0 10px 28px rgba(0,0,0,0.12), 0 4px 10px rgba(0,0,0,0.07);
-  --shadow-brand:        0 4px 20px rgba(45, 90, 61, 0.22);
+  /* Sombras — capas suaves y difusas en claro; en oscuro la elevación la da
+     un borde superior iluminado + sombra más profunda. */
+  --shadow-sm:           light-dark(0 1px 2px rgb(0 0 0 / 0.04), 0 1px 2px rgb(0 0 0 / 0.5)),
+                         light-dark(0 2px 8px rgb(0 0 0 / 0.04), 0 0 0 1px rgb(255 255 255 / 0.04));
+  --shadow-md:           light-dark(0 2px 6px rgb(0 0 0 / 0.04), 0 2px 6px rgb(0 0 0 / 0.5)),
+                         light-dark(0 10px 30px rgb(0 0 0 / 0.07), 0 10px 30px rgb(0 0 0 / 0.45));
+  --shadow-lg:           light-dark(0 4px 12px rgb(0 0 0 / 0.05), 0 4px 12px rgb(0 0 0 / 0.5)),
+                         light-dark(0 24px 60px rgb(0 0 0 / 0.12), 0 24px 60px rgb(0 0 0 / 0.6));
+  --shadow-brand:        0 6px 24px rgba(45, 90, 61, 0.28);
 
   /* Transitions */
   --transition-fast:     0.15s ease;
@@ -71,6 +103,36 @@
      like a downbeat landing, instead of a flat glide back to rest. */
   --ease-beat:           cubic-bezier(0.34, 1.56, 0.64, 1);
   --duration-beat:       0.45s;
+
+  /* Tinta del landing (texto/velos sobre fondo): blanco en oscuro, casi negro en claro */
+  --ink:                 light-dark(#16201a, #ffffff);
+  --l-bg:                light-dark(#f5f5f7, #0a0a0a);
+  --l-bg-alt:            light-dark(#eef1ef, #0e1310);
+  --l-surface:           light-dark(#ffffff, #1a2920);
+  /* Velos de tinta (texto secundario, bordes, rellenos) que siguen al tema */
+  --ink-3: color-mix(in srgb, var(--ink) 3%, transparent);
+  --ink-4: color-mix(in srgb, var(--ink) 4%, transparent);
+  --ink-5: color-mix(in srgb, var(--ink) 5%, transparent);
+  --ink-6: color-mix(in srgb, var(--ink) 6%, transparent);
+  --ink-7: color-mix(in srgb, var(--ink) 7%, transparent);
+  --ink-8: color-mix(in srgb, var(--ink) 8%, transparent);
+  --ink-10: color-mix(in srgb, var(--ink) 10%, transparent);
+  --ink-12: color-mix(in srgb, var(--ink) 12%, transparent);
+  --ink-15: color-mix(in srgb, var(--ink) 15%, transparent);
+  --ink-28: color-mix(in srgb, var(--ink) 28%, transparent);
+  --ink-30: color-mix(in srgb, var(--ink) 30%, transparent);
+  --ink-35: color-mix(in srgb, var(--ink) 35%, transparent);
+  --ink-40: color-mix(in srgb, var(--ink) 40%, transparent);
+  --ink-45: color-mix(in srgb, var(--ink) 45%, transparent);
+  --ink-50: color-mix(in srgb, var(--ink) 50%, transparent);
+  --ink-55: color-mix(in srgb, var(--ink) 55%, transparent);
+  --ink-60: color-mix(in srgb, var(--ink) 60%, transparent);
+  --ink-65: color-mix(in srgb, var(--ink) 65%, transparent);
+  --ink-70: color-mix(in srgb, var(--ink) 70%, transparent);
+  --ink-75: color-mix(in srgb, var(--ink) 75%, transparent);
+  --ink-78: color-mix(in srgb, var(--ink) 78%, transparent);
+  --ink-85: color-mix(in srgb, var(--ink) 85%, transparent);
+  --ink-90: color-mix(in srgb, var(--ink) 90%, transparent);
 }
 
 /* ---- Base reset ---- */
@@ -80,11 +142,94 @@ html, body {
 
 body {
   margin: 0;
-  font-family: 'Inter', Roboto, 'Helvetica Neue', sans-serif;
+  font-family: var(--font-text);
   font-size: 15px;
+  line-height: 1.5;
   color: var(--text-primary);
   background: var(--page-bg);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  /* Al cambiar de tema el fondo se desliza en vez de saltar de brillo */
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Titulares: tracking negativo y leading ajustado a medida que crecen */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--brand-gold) 35%, transparent);
+}
+
+/* ---- Interacción: foco, presión y hover ----
+   Foco siempre visible con teclado (WCAG 1.4.11), nunca en clic de mouse. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--brand-gold);
+  outline-offset: 3px;
+}
+
+/* Presión táctil: responde en pointer-down, solo con `scale` para no pisar
+   los `transform` de hover que ya usan los componentes. */
+:where(button, .btn, [role="button"], .mat-mdc-button-base):not(:disabled) {
+  transition-property: scale, background-color, color, border-color, box-shadow, opacity, transform;
+  transition-duration: var(--duration-beat);
+  transition-timing-function: var(--ease-glide);
+}
+:where(button, .btn, [role="button"]):not(:disabled):active {
+  scale: 0.97;
+  transition-duration: var(--duration-press);
+  transition-timing-function: var(--ease-press);
+}
+
+/* ---- Transiciones entre páginas (View Transitions API) ----
+   Mejora progresiva: sin soporte, la navegación es instantánea.
+   La página saliente se desvanece y se aleja apenas; la entrante sube desde
+   abajo con desaceleración suave, sin rebote (se dispara con un clic, no
+   con un gesto con inercia). */
+@keyframes vt-out {
+  to { opacity: 0; transform: scale(0.985); }
+}
+@keyframes vt-in {
+  from { opacity: 0; transform: translateY(12px); }
+}
+
+::view-transition-old(root) {
+  animation: 220ms cubic-bezier(0.4, 0, 1, 1) both vt-out;
+}
+::view-transition-new(root) {
+  animation: 420ms cubic-bezier(0.16, 1, 0.3, 1) 60ms both vt-in;
+}
+
+/* El header persiste entre páginas: no debe parpadear con cada navegación */
+::view-transition-group(site-header) {
+  animation: none;
+}
+
+/* Cambio de tema: fundido largo de brillo, sin movimiento */
+:root.theme-switching::view-transition-old(root),
+:root.theme-switching::view-transition-new(root) {
+  animation: 450ms ease both vt-fade;
+  transform: none;
+}
+:root.theme-switching::view-transition-old(root) {
+  animation-name: vt-fade-out;
+}
+@keyframes vt-fade { from { opacity: 0; } }
+@keyframes vt-fade-out { to { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  /* Sin desplazamientos: solo un fundido corto */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: 160ms ease both vt-fade;
+  }
+  ::view-transition-old(root) {
+    animation-name: vt-fade-out;
+  }
 }
 
 /* ---- App shell layout ---- */
@@ -156,9 +301,11 @@ body {
   transition: box-shadow var(--transition-mid), transform var(--transition-mid);
 }
 
-.kpi-card:hover {
-  box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
+@media (hover: hover) {
+  .kpi-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
 }
 
 .kpi-icon {
@@ -222,9 +369,9 @@ body {
 }
 
 .alert-pill mat-icon { font-size: 1rem; width: 1rem; height: 1rem; }
-.alert-pill--warn  { background: var(--color-warning-bg); color: var(--color-warning); border-color: #fde68a; }
-.alert-pill--danger { background: var(--color-danger-bg); color: var(--color-danger); border-color: #fecaca; }
-.alert-pill--info  { background: var(--color-info-bg); color: var(--color-info); border-color: #bfdbfe; }
+.alert-pill--warn  { background: var(--color-warning-bg); color: var(--color-warning); border-color: var(--color-warning-border); }
+.alert-pill--danger { background: var(--color-danger-bg); color: var(--color-danger); border-color: var(--color-danger-border); }
+.alert-pill--info  { background: var(--color-info-bg); color: var(--color-info); border-color: var(--color-info-border); }
 
 /* ---- Quick-action cards ---- */
 .action-grid {
@@ -242,14 +389,26 @@ body {
   align-items: center;
   gap: 16px;
   cursor: pointer;
-  transition: box-shadow var(--transition-mid), transform var(--transition-mid), border-color var(--transition-mid);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--duration-glide) var(--ease-glide),
+              transform var(--duration-glide) var(--ease-glide),
+              scale var(--duration-beat) var(--ease-beat),
+              border-color var(--duration-glide) var(--ease-glide);
   text-decoration: none;
 }
 
-.action-tile:hover {
-  box-shadow: var(--shadow-md);
-  transform: translateY(-3px);
-  border-color: var(--brand-green);
+@media (hover: hover) {
+  .action-tile:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--brand-green-text) 45%, transparent);
+  }
+}
+
+.action-tile:active {
+  scale: 0.98;
+  transition-duration: var(--duration-press);
+  transition-timing-function: var(--ease-press);
 }
 
 .action-tile__icon {
@@ -290,7 +449,7 @@ body {
 }
 
 .action-tile:hover .action-tile__arrow {
-  color: var(--brand-green);
+  color: var(--brand-green-text);
   transform: translateX(4px);
 }
 
@@ -377,7 +536,7 @@ body {
 }
 
 /* Mat-chips */
-.mat-mdc-chip.mat-primary { background: var(--brand-green-light) !important; color: var(--brand-green) !important; }
+.mat-mdc-chip.mat-primary { background: var(--brand-green-light) !important; color: var(--brand-green-text) !important; }
 
 /* Form fields globales */
 .mat-mdc-form-field-subscript-wrapper { font-size: 0.78rem !important; }
@@ -387,11 +546,24 @@ body {
 .mdc-dialog__surface { border-radius: var(--radius-xl) !important; }
 
 /* Buttons override — primary button brand */
-.mat-mdc-raised-button.mat-primary {
+.mat-mdc-raised-button.mat-primary:not(:disabled) {
   background-color: var(--brand-green) !important;
 }
-.mat-mdc-raised-button.mat-primary:hover {
-  background-color: var(--brand-green-hover) !important;
+@media (hover: hover) {
+  .mat-mdc-raised-button.mat-primary:not(:disabled):hover {
+    background-color: var(--brand-green-hover) !important;
+  }
+}
+/* Deshabilitado: superficie neutra con texto legible (no verde apagado) */
+.mat-mdc-raised-button:disabled,
+.mat-mdc-unelevated-button:disabled {
+  background-color: color-mix(in srgb, var(--text-primary) 8%, transparent) !important;
+  color: var(--text-muted) !important;
+  box-shadow: none !important;
+}
+/* Botones de texto (links tipo "Regístrate aquí"): color de marca legible en ambos modos */
+html {
+  --mdc-text-button-label-text-color: var(--brand-green-text);
 }
 
 /* Tactile press — the ripple alone lags behind a real press; a hair of
@@ -452,38 +624,29 @@ body {
 }
 
 /* ---- Reduced motion ----
-   Global safety net: honours OS-level "reduce motion" instead of forcing
-   every fade/slide/bounce on users who asked not to see them. */
+   Caso a caso (no un reset global a 0.01ms, que vuelve algunas animaciones
+   más bruscas): se quitan desplazamientos, escalas y bucles; los cambios de
+   color/opacidad que ayudan a entender el estado se mantienen. */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
+  html { scroll-behavior: auto; }
+  .slide-up { animation-name: fadeIn; }
+  :where(button, .btn, [role="button"]):not(:disabled):active,
+  .action-tile:active { scale: 1; }
+  .kpi-card:hover,
+  .action-tile:hover { transform: none; }
+}
+
+/* Menos transparencia: superficies sólidas en vez de vidrio */
+@media (prefers-reduced-transparency: reduce) {
+  :root { --scrim: var(--page-bg); }
 }
 
 
 /* Estilos para Snackbar */
-.success-snackbar {
-  background: #4caf50 !important;
-  color: white !important;
-}
-
-.error-snackbar {
-  background: #f44336 !important;
-  color: white !important;
-}
-
-.warning-snackbar {
-  background: #ff9800 !important;
-  color: white !important;
-}
-
-.info-snackbar {
-  background: #2196f3 !important;
-  color: white !important;
-}
+.success-snackbar { --mdc-snackbar-container-color: #15803d; --mdc-snackbar-supporting-text-color: #fff; }
+.error-snackbar   { --mdc-snackbar-container-color: #b91c1c; --mdc-snackbar-supporting-text-color: #fff; }
+.warning-snackbar { --mdc-snackbar-container-color: #b45309; --mdc-snackbar-supporting-text-color: #fff; }
+.info-snackbar    { --mdc-snackbar-container-color: #0369a1; --mdc-snackbar-supporting-text-color: #fff; }
 
 /* Utilidades generales */
 .full-width {
@@ -571,4 +734,55 @@ body {
 .mat-mdc-dialog-container .mdc-dialog__surface {
   max-width: 100vw !important;
   max-height: 100vh !important;
+}
+/* ---- Icono del interruptor día/noche ----
+   Ambos iconos están en el HTML; el CSS muestra el del tema visible, así el
+   HTML de SSR nunca contradice al cliente. Debe ser global porque depende de
+   <meta name="color-scheme"> en <head>, fuera del componente. */
+.theme-toggle__icons {
+  position: relative;
+  display: inline-grid;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+.theme-toggle__icon {
+  grid-area: 1 / 1;
+  width: 20px;
+  height: 20px;
+  transition: opacity 0.3s ease, rotate 0.6s var(--ease-glide), scale 0.6s var(--ease-glide);
+}
+/* Por defecto (claro): sol visible */
+.theme-toggle__moon { opacity: 0; rotate: -90deg; scale: 0.4; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle__sun {
+    opacity: 0; rotate: 90deg; scale: 0.4;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle__moon {
+    opacity: 1; rotate: 0deg; scale: 1;
+  }
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle__sun {
+  opacity: 0; rotate: 90deg; scale: 0.4;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle__moon {
+  opacity: 1; rotate: 0deg; scale: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle__icon { rotate: 0deg !important; scale: 1 !important; }
+}
+
+/* Vidrio del header. Registrada como <color> para que light-dark() se resuelva
+   en :root (según el modo de la página) y no dentro del header, que fuerza
+   color-scheme: dark por el logo blanco. En modo día el vidrio es más denso
+   para no verse gris sobre fondos claros. */
+@property --header-glass {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgb(10 12 11 / 0.72);
+}
+:root {
+  --header-glass: light-dark(rgb(16 28 21 / 0.9), rgb(10 12 11 / 0.72));
 }

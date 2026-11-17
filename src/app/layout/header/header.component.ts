@@ -6,6 +6,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { AuthService } from '../../core/services/auth.service';
 import { CartService } from '../../core/services/cart.service';
+import { ThemeService } from '../../core/services/theme.service';
 
 @Component({
   selector: 'app-header',
@@ -17,6 +18,7 @@ export class HeaderComponent {
   private router = inject(Router);
   public authService = inject(AuthService);
   public cartService = inject(CartService);
+  public theme = inject(ThemeService);
 
   @ViewChild('logoVideo') logoVideoRef?: ElementRef<HTMLVideoElement>;
 

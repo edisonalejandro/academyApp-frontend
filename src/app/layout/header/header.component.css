@@ -10,6 +10,9 @@
   --color-white: #ffffff;
   --color-accent: #c8973a; /* Dorado de marca — mismo tono que el hero y "explorar" del Home */
   --header-height: 96px;
+  /* El header es "cromo" oscuro en ambos modos: el logo es blanco y la marca
+     vive sobre negro. Así sus tokens light-dark() se resuelven en oscuro. */
+  color-scheme: dark;
 }
 
 /* Header Principal */
@@ -19,9 +22,27 @@
   left: 0;
   right: 0;
   z-index: 1000;
-  background: linear-gradient(135deg, var(--color-black) 0%, var(--color-dark-gray) 100%);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-  border-bottom: 2px solid var(--color-primary);
+  /* Material translúcido: el contenido se intuye por debajo al hacer scroll */
+  background: var(--header-glass);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  /* Borde inferior tenue en vez de una línea verde dura */
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.2), 0 8px 32px rgb(0 0 0 / 0.18);
+  /* Persiste entre páginas: excluido del fundido de las View Transitions */
+  view-transition-name: site-header;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .main-header { background: rgb(10 12 11 / 0.96); }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .main-header {
+    background: #0a0c0b;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 
 .header-container {
@@ -46,8 +67,10 @@
   transition: transform 0.3s ease;
 }
 
-.logo-section:hover {
-  transform: scale(1.05);
+@media (hover: hover) {
+  .logo-section:hover {
+    transform: scale(1.03);
+  }
 }
 
 .logo-image {
@@ -81,7 +104,10 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  background: #0a0a0a; /* mismo negro que el inicio del gradiente del header */
+  /* Sobre el header translúcido el cuadro negro del video se nota: esquinas
+     redondeadas para que se lea como una "ventana" intencional. */
+  background: #0a0a0a;
+  border-radius: var(--radius-sm);
 }
 
 .logo-section:hover .logo-image {
@@ -114,7 +140,7 @@
   letter-spacing: 0.5px;
   transition: color 0.3s ease, background-color 0.3s ease,
               transform var(--duration-beat) var(--ease-beat);
-  border-radius: 8px;
+  border-radius: var(--radius-pill);
 }
 
 .nav-link:active {
@@ -132,11 +158,12 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--color-primary);
-  border-radius: 8px;
-  transform: scaleX(0);
-  transform-origin: center;
-  transition: transform 0.3s ease;
+  /* Hover sutil tipo "vidrio" en vez de un relleno verde que barre */
+  background: rgb(255 255 255 / 0.1);
+  border-radius: var(--radius-pill);
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 0.25s ease, transform 0.35s var(--ease-glide);
   z-index: 0;
 }
 
@@ -144,13 +171,17 @@
   color: var(--color-white);
 }
 
-.nav-link:hover::before {
-  transform: scaleX(1);
+@media (hover: hover) {
+  .nav-link:hover::before {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 .nav-link.active {
   color: var(--color-white);
   background: var(--color-primary);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
 }
 
 .nav-catalog { position: relative; padding-right: 10px; }
@@ -196,8 +227,8 @@
   font-weight: 600;
   padding: 0.5rem 1rem;
   background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
-  border-radius: 8px;
-  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-pill);
+  border: 1px solid rgb(255 255 255 / 0.1);
   white-space: nowrap;
 }
 
@@ -209,8 +240,8 @@
   padding: 0.65rem 1.25rem;
   background: transparent;
   color: var(--color-white);
-  border: 2px solid var(--color-primary);
-  border-radius: 8px;
+  border: 1.5px solid var(--color-primary);
+  border-radius: var(--radius-pill);
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
@@ -220,11 +251,13 @@
               border-color var(--duration-glide) var(--ease-glide);
 }
 
-.btn-login:hover,
-.btn-logout:hover {
-  background: var(--color-primary);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 15px rgba(45, 90, 61, 0.4);
+@media (hover: hover) {
+  .btn-login:hover,
+  .btn-logout:hover {
+    background: var(--color-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(45, 90, 61, 0.4);
+  }
 }
 
 .btn-login:active,
@@ -238,10 +271,12 @@
   border-color: #dc3545;
 }
 
-.btn-logout:hover {
-  background: #dc3545;
-  border-color: #dc3545;
-  box-shadow: 0 4px 15px rgba(220, 53, 69, 0.4);
+@media (hover: hover) {
+  .btn-logout:hover {
+    background: #dc3545;
+    border-color: #dc3545;
+    box-shadow: 0 4px 15px rgba(220, 53, 69, 0.4);
+  }
 }
 
 .btn-register {
@@ -249,9 +284,10 @@
   background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
   color: var(--color-white);
   border: none;
-  border-radius: 8px;
+  border-radius: var(--radius-pill);
   font-size: 0.95rem;
   font-weight: 700;
+  letter-spacing: 0.01em;
   cursor: pointer;
   /* Second box-shadow layer is the "beat" ring: invisible but already
      spread at rest, contracts to a tight glow on press, then blooms back
@@ -348,7 +384,9 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(180deg, var(--color-black) 0%, var(--color-dark-gray) 100%);
+  background: rgb(10 12 11 / 0.9);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
   transform: translateX(-100%);
   /* Decelerate ease, no overshoot: this opens on a tap, not a flick — a
      bouncy curve here reads as a glitch, not momentum (it wasn't carrying any). */
@@ -377,16 +415,21 @@
   text-decoration: none;
   font-size: 1.1rem;
   font-weight: 500;
-  border-radius: 12px;
-  transition: all 0.3s ease;
-  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  transition: background-color 0.25s ease, scale var(--duration-beat) var(--ease-beat);
+  border: 1px solid transparent;
 }
 
-.mobile-nav-link:hover,
+@media (hover: hover) {
+  .mobile-nav-link:hover {
+    background: rgb(255 255 255 / 0.08);
+  }
+}
+
 .mobile-nav-link:active {
-  background: var(--color-primary);
-  border-color: var(--color-accent);
-  transform: translateX(10px);
+  background: rgb(255 255 255 / 0.1);
+  scale: 0.98;
+  transition-duration: var(--duration-press);
 }
 
 .mobile-nav-link .icon {
@@ -401,7 +444,7 @@
   gap: 1rem;
   margin-top: 2rem;
   padding-top: 2rem;
-  border-top: 2px solid var(--color-gray);
+  border-top: 1px solid rgb(255 255 255 / 0.1);
 }
 
 .mobile-user-info {
@@ -599,3 +642,47 @@
     --header-height: 70px;
   }
 }
+
+/* ---- Interruptor día / noche ---- */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  background: rgb(255 255 255 / 0.06);
+  color: var(--color-white);
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease,
+              scale var(--duration-beat) var(--ease-beat);
+}
+
+@media (hover: hover) {
+  .theme-toggle:hover {
+    background: rgb(255 255 255 / 0.14);
+    border-color: rgb(255 255 255 / 0.18);
+  }
+}
+
+.theme-toggle:active {
+  scale: 0.9;
+  transition-duration: var(--duration-press);
+  transition-timing-function: var(--ease-press);
+}
+
+.mobile-theme-toggle {
+  width: 100%;
+  height: auto;
+  gap: 0.75rem;
+  justify-content: flex-start;
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.mobile-theme-toggle:active { scale: 0.98; }

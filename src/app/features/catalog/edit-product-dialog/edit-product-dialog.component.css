@@ -433,3 +433,7 @@ textarea.field-input { resize: vertical; min-height: 70px; }
   .field-row { flex-direction: column; }
   .vt-head, .vt-row { grid-template-columns: 100px 70px 1fr 30px; }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .upload-progress { animation: none; }
+}

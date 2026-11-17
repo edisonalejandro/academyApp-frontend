@@ -170,3 +170,7 @@ mat-form-field.mat-form-field-invalid mat-icon[matPrefix] {
     transform: translateY(0);
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .teacher-form { animation: none; }
+}
