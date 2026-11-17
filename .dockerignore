@@ -1,0 +1,7 @@
+node_modules
+dist
+.angular
+.git
+media-originals
+**/*.mov
+**/.DS_Store

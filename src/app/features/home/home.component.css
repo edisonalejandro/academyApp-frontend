@@ -47,7 +47,7 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: url('/Banner1.png') center / cover no-repeat;
+  background: url('/Banner1.avif') center / cover no-repeat;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -271,7 +271,7 @@
   overflow: hidden;
   background: 
     linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.4)),
-    url('/Banner1.png') center/cover no-repeat;
+    url('/Banner1.avif') center/cover no-repeat;
 }
 
 .hero-overlay {

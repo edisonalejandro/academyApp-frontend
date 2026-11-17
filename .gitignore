@@ -42,3 +42,6 @@ testem.log
 Thumbs.db
 node_modules
 public/assets/videos/*.mov
+
+# Originales de medios en alta resolución (no se publican ni se versionan)
+media-originals/

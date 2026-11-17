@@ -40,8 +40,8 @@ export class HomeComponent implements OnInit {
       id: 1,
       firstName: 'Adrian',
       lastName: 'Maturana',
-      photoUrl: 'assets/images/profesor_AdrianMaturana.png',
-      cardPhotoUrl: 'assets/images/profesor_AdrianMaturana.png',
+      photoUrl: 'assets/images/profesor_AdrianMaturana.avif',
+      cardPhotoUrl: 'assets/images/profesor_AdrianMaturana.avif',
       bio: 'Adrián lleva toda una vida bailando, y ese camino —sumado a lo aprendido junto a grandes profesores y profesoras— dio forma a su propio sello: el Estilo D\' MuA. Hoy pone esa experiencia al servicio de cada alumno, con clases cercanas, pacientes y pensadas para que todos, sin importar el nivel, disfruten aprender a bailar.'
     }
   ];
@@ -50,32 +50,32 @@ export class HomeComponent implements OnInit {
   readonly instagramPosts: InstagramPost[] = [
     {
       url: 'https://www.instagram.com/estilodmua/reel/DcGv6rQxtt9/',
-      image: 'assets/images/instagram/back-to-90s-purple.png',
+      image: 'assets/images/instagram/back-to-90s-purple.avif',
       alt: '2° Aniversario Back to 90\'s — Estilo D\' MuA'
     },
     {
       url: 'https://www.instagram.com/estilodmua/reel/DcCpko3SlWd/',
-      image: 'assets/images/instagram/back-to-90s-team.png',
+      image: 'assets/images/instagram/back-to-90s-team.avif',
       alt: 'Equipo Estilo D\' MuA en el 2° Aniversario Back to 90\'s'
     },
     {
       url: 'https://www.instagram.com/estilodmua/reel/Db3FwNzN_zd/',
-      image: 'assets/images/instagram/javi-adrian-lady-style.jpg',
+      image: 'assets/images/instagram/javi-adrian-lady-style.avif',
       alt: 'Javi & Adrian — Lady Style, Salsa Cubana'
     },
     {
       url: 'https://www.instagram.com/estilodmua/p/DbUoFDRsppq/',
-      image: 'assets/images/instagram/javi-adrian-lady-style.jpg',
+      image: 'assets/images/instagram/javi-adrian-lady-style.avif',
       alt: 'Javi & Adrian — Lady Style, Salsa Cubana'
     },
     {
       url: 'https://www.instagram.com/estilodmua/reel/DbyfZijSUTa/',
-      image: 'assets/images/instagram/cofradia-red.jpg',
+      image: 'assets/images/instagram/cofradia-red.avif',
       alt: 'Cofradía Estudio de Baile en el 2° Aniversario'
     },
     {
       url: 'https://www.instagram.com/estilodmua/reel/DaLn7SgSr14/',
-      image: 'assets/images/instagram/pista-baile.png',
+      image: 'assets/images/instagram/pista-baile.avif',
       alt: 'Alumnos bailando en pista — Estilo D\' MuA'
     }
   ];
