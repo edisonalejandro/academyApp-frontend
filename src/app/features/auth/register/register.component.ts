@@ -39,7 +39,7 @@ import { RegisterRequest } from '../../../core/models';
               <mat-icon class="logo-icon">school</mat-icon>
               Crear Cuenta
             </mat-card-title>
-            <mat-card-subtitle>Estilo D Mua</mat-card-subtitle>
+            <mat-card-subtitle>Estilo D MuA</mat-card-subtitle>
           </mat-card-header>
 
           <mat-card-content>
@@ -59,6 +59,7 @@ import { RegisterRequest } from '../../../core/models';
                       matInput
                       formControlName="firstName"
                       type="text"
+                      autocomplete="given-name"
                       placeholder="Tu nombre"
                     >
                     <mat-error *ngIf="registerForm.get('firstName')?.hasError('required')">
@@ -75,6 +76,7 @@ import { RegisterRequest } from '../../../core/models';
                       matInput
                       formControlName="lastName"
                       type="text"
+                      autocomplete="family-name"
                       placeholder="Tu apellido"
                     >
                     <mat-error *ngIf="registerForm.get('lastName')?.hasError('required')">
@@ -92,6 +94,7 @@ import { RegisterRequest } from '../../../core/models';
                     matInput
                     formControlName="phone"
                     type="tel"
+                    autocomplete="tel"
                     placeholder="+56 9 1234 5678"
                   >
                   <mat-icon matSuffix>phone</mat-icon>
@@ -114,6 +117,9 @@ import { RegisterRequest } from '../../../core/models';
                     matInput
                     formControlName="username"
                     type="text"
+                    autocomplete="username"
+                    autocapitalize="none"
+                    spellcheck="false"
                     placeholder="usuario123"
                   >
                   <mat-icon matSuffix>person</mat-icon>
@@ -134,6 +140,7 @@ import { RegisterRequest } from '../../../core/models';
                     matInput
                     formControlName="email"
                     type="email"
+                    autocomplete="email"
                     placeholder="tu@email.com"
                   >
                   <mat-icon matSuffix>email</mat-icon>
@@ -151,6 +158,7 @@ import { RegisterRequest } from '../../../core/models';
                     matInput
                     formControlName="password"
                     [type]="hidePassword() ? 'password' : 'text'"
+                    autocomplete="new-password"
                     placeholder="Mínimo 6 caracteres"
                   >
                   <button
@@ -158,6 +166,7 @@ import { RegisterRequest } from '../../../core/models';
                     matSuffix
                     type="button"
                     (click)="togglePassword()"
+                    [attr.aria-label]="hidePassword() ? 'Mostrar contraseña' : 'Ocultar contraseña'"
                   >
                     <mat-icon>{{ hidePassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
                   </button>
@@ -175,6 +184,7 @@ import { RegisterRequest } from '../../../core/models';
                     matInput
                     formControlName="confirmPassword"
                     [type]="hideConfirmPassword() ? 'password' : 'text'"
+                    autocomplete="new-password"
                     placeholder="Repite tu contraseña"
                   >
                   <button
@@ -182,6 +192,7 @@ import { RegisterRequest } from '../../../core/models';
                     matSuffix
                     type="button"
                     (click)="toggleConfirmPassword()"
+                    [attr.aria-label]="hideConfirmPassword() ? 'Mostrar contraseña' : 'Ocultar contraseña'"
                   >
                     <mat-icon>{{ hideConfirmPassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
                   </button>
