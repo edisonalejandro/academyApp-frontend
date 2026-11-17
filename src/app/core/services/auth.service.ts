@@ -1,7 +1,8 @@
-import { Injectable, signal, computed } from '@angular/core';
+import { Injectable, signal, computed, inject, PLATFORM_ID } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { Observable, tap, catchError, throwError } from 'rxjs';
+import { isPlatformBrowser } from '@angular/common';
 import { environment } from '../../../environments/environment';
 import { 
   LoginRequest,
@@ -15,6 +16,7 @@ import {
 })
 export class AuthService {
   private readonly baseUrl = `${environment.apiUrl}/auth`;
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   
   // Signals para estado reactivo
   private currentUserSignal = signal<JwtResponse | null>(null);
@@ -60,11 +62,18 @@ export class AuthService {
    * Inicializar autenticación al cargar la app
    */
   private initializeAuth(): void {
-    if (typeof localStorage !== 'undefined') {
+    if (this.isBrowser) {
       const token = localStorage.getItem(environment.tokenKey);
       const userDataStr = localStorage.getItem('academy_user');
-      
+
       if (token && userDataStr) {
+        // Si el access token expiró y no hay refresh token, la sesión no es recuperable:
+        // limpiarla ahora en vez de dejar que el guard deje pasar una petición condenada.
+        // Si hay refresh token, se mantiene autenticado y el interceptor lo renueva solo en el próximo 401.
+        if (this.isTokenExpired() && !this.getRefreshToken()) {
+          this.clearAuth();
+          return;
+        }
         try {
           const userData = JSON.parse(userDataStr) as JwtResponse;
           this.currentUserSignal.set(userData);
@@ -143,9 +152,12 @@ export class AuthService {
    * Guardar datos de autenticación
    */
   private saveAuth(response: JwtResponse): void {
-    if (typeof localStorage !== 'undefined') {
+    if (this.isBrowser) {
       localStorage.setItem(environment.tokenKey, response.token);
       localStorage.setItem('academy_user', JSON.stringify(response));
+      if (response.refreshToken) {
+        localStorage.setItem('academy_refresh_token', response.refreshToken);
+      }
     }
     this.currentUserSignal.set(response);
     this.isAuthenticatedSignal.set(true);
@@ -155,9 +167,10 @@ export class AuthService {
    * Limpiar datos de autenticación
    */
   private clearAuth(): void {
-    if (typeof localStorage !== 'undefined') {
+    if (this.isBrowser) {
       localStorage.removeItem(environment.tokenKey);
       localStorage.removeItem('academy_user');
+      localStorage.removeItem('academy_refresh_token');
     }
     this.currentUserSignal.set(null);
     this.isAuthenticatedSignal.set(false);
@@ -167,19 +180,82 @@ export class AuthService {
    * Obtener el token actual
    */
   getToken(): string | null {
-    if (typeof localStorage !== 'undefined') {
+    if (this.isBrowser) {
       return localStorage.getItem(environment.tokenKey);
     }
     return null;
   }
 
   /**
-   * Verificar si el token ha expirado (duración: 24 horas)
-   * Nota: Esto es una verificación básica, idealmente deberías decodificar el JWT
+   * Obtener el refresh token actual
+   */
+  getRefreshToken(): string | null {
+    if (this.isBrowser) {
+      return localStorage.getItem('academy_refresh_token');
+    }
+    return null;
+  }
+
+  /**
+   * Verificar si el access token expiró, decodificando el claim `exp` del JWT.
    */
   isTokenExpired(): boolean {
-    // Simplemente verificar si existe el token
-    // Para una implementación completa, deberías usar una librería como jwt-decode
-    return !this.getToken();
+    const token = this.getToken();
+    if (!token) {
+      return true;
+    }
+    const expirationMs = this.getTokenExpirationMs(token);
+    if (expirationMs === null) {
+      return true;
+    }
+    return Date.now() >= expirationMs;
+  }
+
+  /**
+   * Decodifica el payload de un JWT y devuelve su claim `exp` en milisegundos.
+   * Devuelve null si el token está malformado o no trae `exp`.
+   */
+  private getTokenExpirationMs(token: string): number | null {
+    try {
+      const payload = token.split('.')[1];
+      const normalized = payload.replace(/-/g, '+').replace(/_/g, '/');
+      const decoded = JSON.parse(atob(normalized));
+      return typeof decoded.exp === 'number' ? decoded.exp * 1000 : null;
+    } catch {
+      return null;
+    }
+  }
+
+  /**
+   * Solicitar enlace de restablecimiento de contraseña
+   */
+  forgotPassword(email: string): Observable<{ message: string }> {
+    return this.http.post<{ message: string }>(`${this.baseUrl}/forgot-password`, { email });
+  }
+
+  /**
+   * Restablecer contraseña usando token recibido por email
+   */
+  resetPassword(token: string, newPassword: string): Observable<{ message: string }> {
+    return this.http.post<{ message: string }>(`${this.baseUrl}/reset-password`, { token, newPassword });
+  }
+
+  /**
+   * Renueva el access token usando el refresh token almacenado.
+   * Si el refresh también expiró, hace logout.
+   */
+  refreshAccessToken(): Observable<JwtResponse> {
+    const stored = this.getRefreshToken();
+    if (!stored) {
+      this.logoutLocal();
+      return throwError(() => new Error('No refresh token available'));
+    }
+    return this.http.post<JwtResponse>(`${this.baseUrl}/refresh-token`, { refreshToken: stored }).pipe(
+      tap(response => this.saveAuth(response)),
+      catchError(error => {
+        this.logoutLocal();
+        return throwError(() => error);
+      })
+    );
   }
 }

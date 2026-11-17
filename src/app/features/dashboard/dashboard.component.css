@@ -478,3 +478,96 @@
     font-size: 0.85rem;
   }
 }
+
+/* ========================================
+   NUEVAS STAT CARDS
+   ======================================== */
+
+.stat-card.stat-info {
+  background: linear-gradient(135deg, #0288d1, #0277bd);
+}
+
+.stat-card.stat-purple {
+  background: linear-gradient(135deg, #7b1fa2, #6a1b9a);
+}
+
+.stat-card.stat-accent {
+  background: linear-gradient(135deg, #00838f, #006978);
+}
+
+/* ========================================
+   ALERTAS ADMIN
+   ======================================== */
+
+.alerts-section {
+  max-width: 1200px;
+  margin: 0 auto 1.5rem;
+  padding: 0 2rem;
+}
+
+.alerts-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.alert-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.alert-chip mat-icon { font-size: 1.1rem; width: 1.1rem; height: 1.1rem; }
+
+.alert-warn {
+  background: #fff3e0;
+  color: #e65100;
+  border: 1px solid #ffcc80;
+}
+
+.alert-error {
+  background: #fce4ec;
+  color: #c62828;
+  border: 1px solid #ef9a9a;
+}
+
+/* ========================================
+   PRÓXIMAS SESIONES
+   ======================================== */
+
+.upcoming-section {
+  max-width: 1200px;
+  margin: 0 auto 1.5rem;
+  padding: 0 2rem;
+}
+
+.upcoming-list {
+  background: rgba(255,255,255,0.1);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.upcoming-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+  color: white;
+}
+
+.upcoming-item:last-child { border-bottom: none; }
+
+.upcoming-icon { color: rgba(255,255,255,0.7); font-size: 1.2rem; width: 1.2rem; height: 1.2rem; }
+
+.upcoming-info { flex: 1; min-width: 0; }
+
+.upcoming-name { font-weight: 600; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.upcoming-date { font-size: 0.8rem; color: rgba(255,255,255,0.7); display: block; }
+
+.upcoming-teacher { font-size: 0.8rem; color: rgba(255,255,255,0.7); white-space: nowrap; }

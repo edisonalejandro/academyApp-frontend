@@ -63,9 +63,84 @@
             <span class="stat-label">Ingresos del Mes</span>
           </div>
         </div>
+
+        @if (authService.isAdmin()) {
+          <div class="stat-card stat-info">
+            <div class="stat-icon-container">
+              <mat-icon class="stat-icon">person_add</mat-icon>
+            </div>
+            <div class="stat-info">
+              <span class="stat-number">{{ stats.newStudentsThisMonth }}</span>
+              <span class="stat-label">Nuevos este Mes</span>
+            </div>
+          </div>
+
+          <div class="stat-card stat-purple">
+            <div class="stat-icon-container">
+              <mat-icon class="stat-icon">assignment</mat-icon>
+            </div>
+            <div class="stat-info">
+              <span class="stat-number">{{ stats.activeEnrollments }}</span>
+              <span class="stat-label">Inscripciones Activas</span>
+            </div>
+          </div>
+
+          <div class="stat-card stat-accent">
+            <div class="stat-icon-container">
+              <mat-icon class="stat-icon">trending_up</mat-icon>
+            </div>
+            <div class="stat-info">
+              <span class="stat-number">{{ stats.yearlyRevenue | currency:'CLP':'symbol':'1.0-0' }}</span>
+              <span class="stat-label">Ingresos Anuales</span>
+            </div>
+          </div>
+        }
       </div>
+
+      <!-- Alertas Admin -->
+      @if (authService.isAdmin() && (stats.studentsWithLowAttendance > 0 || stats.pendingPaymentsCount > 0)) {
+        <div class="alerts-section">
+          <h3 class="section-title"><mat-icon>warning_amber</mat-icon> Alertas</h3>
+          <div class="alerts-row">
+            @if (stats.studentsWithLowAttendance > 0) {
+              <div class="alert-chip alert-warn">
+                <mat-icon>person_off</mat-icon>
+                {{ stats.studentsWithLowAttendance }} alumno(s) con baja asistencia
+              </div>
+            }
+            @if (stats.pendingPaymentsCount > 0) {
+              <div class="alert-chip alert-error">
+                <mat-icon>payments</mat-icon>
+                {{ stats.pendingPaymentsCount }} pago(s) pendiente(s)
+              </div>
+            }
+          </div>
+        </div>
+      }
+
+      <!-- Próximas sesiones -->
+      @if (stats.upcomingSessions && stats.upcomingSessions.length > 0) {
+        <div class="upcoming-section">
+          <h3 class="section-title"><mat-icon>event</mat-icon> Próximas Sesiones</h3>
+          <div class="upcoming-list">
+            @for (session of stats.upcomingSessions.slice(0, 5); track session.id) {
+              <div class="upcoming-item">
+                <mat-icon class="upcoming-icon">music_note</mat-icon>
+                <div class="upcoming-info">
+                  <span class="upcoming-name">{{ session.courseName ?? session.courseCode }}</span>
+                  <span class="upcoming-date">{{ session.scheduledDate | date:'EEE dd MMM · HH:mm' }}</span>
+                </div>
+                @if (session.teacherName) {
+                  <span class="upcoming-teacher">{{ session.teacherName }}</span>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      }
       }
     }
+
 
     <!-- Action Cards Section -->
     <div class="actions-section">
@@ -124,11 +199,59 @@
               </button>
             </div>
           </mat-card>
+
+          <mat-card class="action-card card-purple" (click)="navigateToEnrollments()">
+            <div class="card-gradient"></div>
+            <div class="card-content">
+              <div class="card-icon-wrapper">
+                <mat-icon class="card-icon">assignment</mat-icon>
+              </div>
+              <div class="card-text">
+                <h3 class="card-title">Inscripciones</h3>
+                <p class="card-description">Gestionar inscripciones de alumnos</p>
+              </div>
+              <button mat-icon-button class="card-action">
+                <mat-icon>arrow_forward</mat-icon>
+              </button>
+            </div>
+          </mat-card>
+
+          <mat-card class="action-card card-info" (click)="navigateToClasses()">
+            <div class="card-gradient"></div>
+            <div class="card-content">
+              <div class="card-icon-wrapper">
+                <mat-icon class="card-icon">calendar_month</mat-icon>
+              </div>
+              <div class="card-text">
+                <h3 class="card-title">Sesiones y Clases</h3>
+                <p class="card-description">Calendario y programación</p>
+              </div>
+              <button mat-icon-button class="card-action">
+                <mat-icon>arrow_forward</mat-icon>
+              </button>
+            </div>
+          </mat-card>
         </div>
       }
 
       <!-- Teacher Cards -->
       @if (authService.isTeacher()) {
+        @if (stats && stats.upcomingSessions && stats.upcomingSessions.length > 0) {
+          <div class="upcoming-section">
+            <h3 class="section-title"><mat-icon>today</mat-icon> Próximas Sesiones</h3>
+            <div class="upcoming-list">
+              @for (session of stats.upcomingSessions.slice(0, 5); track session.id) {
+                <div class="upcoming-item">
+                  <mat-icon class="upcoming-icon">music_note</mat-icon>
+                  <div class="upcoming-info">
+                    <span class="upcoming-name">{{ session.courseName ?? session.courseCode }}</span>
+                    <span class="upcoming-date">{{ session.scheduledDate | date:'EEE dd MMM · HH:mm' }}</span>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        }
         <div class="cards-grid">
           <mat-card class="action-card card-info" (click)="navigateToClasses()">
             <div class="card-gradient"></div>
@@ -166,6 +289,37 @@
 
       <!-- Student Cards -->
       @if (authService.isStudent()) {
+        <!-- Métricas del alumno -->
+        @if (studentSummary || studentAttendanceRate !== null) {
+          <div class="stats-section">
+            @if (studentSummary) {
+              <div class="stat-card stat-primary">
+                <div class="stat-icon-container"><mat-icon class="stat-icon">schedule</mat-icon></div>
+                <div class="stat-info">
+                  <span class="stat-number">{{ studentSummary.totalHoursRemaining | number:'1.1-1' }}h</span>
+                  <span class="stat-label">Horas Disponibles</span>
+                </div>
+              </div>
+              <div class="stat-card stat-success">
+                <div class="stat-icon-container"><mat-icon class="stat-icon">class</mat-icon></div>
+                <div class="stat-info">
+                  <span class="stat-number">{{ studentSummary.activeEnrollments }}</span>
+                  <span class="stat-label">Cursos Activos</span>
+                </div>
+              </div>
+            }
+            @if (studentAttendanceRate !== null) {
+              <div class="stat-card stat-warning">
+                <div class="stat-icon-container"><mat-icon class="stat-icon">fact_check</mat-icon></div>
+                <div class="stat-info">
+                  <span class="stat-number">{{ studentAttendanceRate | number:'1.0-0' }}%</span>
+                  <span class="stat-label">Asistencia</span>
+                </div>
+              </div>
+            }
+          </div>
+        }
+
         <div class="cards-grid">
           <mat-card class="action-card card-info" (click)="navigateToMyClasses()">
             <div class="card-gradient"></div>
@@ -192,6 +346,54 @@
               <div class="card-text">
                 <h3 class="card-title">Mis Pagos</h3>
                 <p class="card-description">Historial de pagos y facturas</p>
+              </div>
+              <button mat-icon-button class="card-action">
+                <mat-icon>arrow_forward</mat-icon>
+              </button>
+            </div>
+          </mat-card>
+
+          <mat-card class="action-card card-purple" (click)="navigateToCourses()">
+            <div class="card-gradient"></div>
+            <div class="card-content">
+              <div class="card-icon-wrapper">
+                <mat-icon class="card-icon">explore</mat-icon>
+              </div>
+              <div class="card-text">
+                <h3 class="card-title">Explorar Cursos</h3>
+                <p class="card-description">Ver todos los cursos disponibles</p>
+              </div>
+              <button mat-icon-button class="card-action">
+                <mat-icon>arrow_forward</mat-icon>
+              </button>
+            </div>
+          </mat-card>
+
+          <mat-card class="action-card card-purple" (click)="navigateToMyAttendance()">
+            <div class="card-gradient"></div>
+            <div class="card-content">
+              <div class="card-icon-wrapper">
+                <mat-icon class="card-icon">fact_check</mat-icon>
+              </div>
+              <div class="card-text">
+                <h3 class="card-title">Mi Asistencia</h3>
+                <p class="card-description">Registro de asistencias y ausencias</p>
+              </div>
+              <button mat-icon-button class="card-action">
+                <mat-icon>arrow_forward</mat-icon>
+              </button>
+            </div>
+          </mat-card>
+
+          <mat-card class="action-card card-accent" (click)="navigateToProfile()">
+            <div class="card-gradient"></div>
+            <div class="card-content">
+              <div class="card-icon-wrapper">
+                <mat-icon class="card-icon">manage_accounts</mat-icon>
+              </div>
+              <div class="card-text">
+                <h3 class="card-title">Mi Perfil</h3>
+                <p class="card-description">Actualizar mis datos personales</p>
               </div>
               <button mat-icon-button class="card-action">
                 <mat-icon>arrow_forward</mat-icon>

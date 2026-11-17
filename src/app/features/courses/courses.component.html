@@ -24,20 +24,52 @@
   }
 
   @if (!isLoading() && !error()) {
-    @if (courses().length === 0) {
+    <!-- BARRA DE FILTROS -->
+    <div class="filters-bar">
+      <mat-form-field appearance="outline" class="filter-field">
+        <mat-label>Tipo de baile</mat-label>
+        <mat-select [value]="filterDanceType()" (valueChange)="filterDanceType.set($event)">
+          <mat-option value="">Todos</mat-option>
+          @for (type of danceTypes; track type) {
+            <mat-option [value]="type">{{ getDanceTypeLabel(type) }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="filter-field">
+        <mat-label>Nivel</mat-label>
+        <mat-select [value]="filterLevel()" (valueChange)="filterLevel.set($event)">
+          <mat-option value="">Todos</mat-option>
+          @for (level of danceLevels; track level) {
+            <mat-option [value]="level">{{ getDanceLevelLabel(level) }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      @if (filterDanceType() || filterLevel()) {
+        <button mat-stroked-button (click)="clearFilters()" class="clear-btn">
+          <mat-icon>clear</mat-icon> Limpiar filtros
+        </button>
+        <span class="filter-count">{{ filteredCourses().length }} resultado(s)</span>
+      }
+
+      @if (authService.isAdmin()) {
+        <button mat-raised-button color="primary" class="create-btn" (click)="openCreateCourseDialog()">
+          <mat-icon>add</mat-icon> Nueva Clase
+        </button>
+      }
+    </div>
+
+    @if (filteredCourses().length === 0) {
       <div class="empty-state">
-        <mat-icon>event_busy</mat-icon>
-        <h2>No hay clases disponibles</h2>
-        <p>No se encontraron clases en este momento.</p>
-        @if (authService.isAdmin()) {
-          <button mat-raised-button (click)="openCreateCourseDialog()">
-            <mat-icon>add</mat-icon> Crear Primera Clase
-          </button>
-        }
+        <mat-icon>search_off</mat-icon>
+        <h2>Sin resultados</h2>
+        <p>No hay clases que coincidan con los filtros seleccionados.</p>
+        <button mat-stroked-button (click)="clearFilters()">Limpiar filtros</button>
       </div>
     } @else {
       <div class="courses-grid">
-        @for (course of courses(); track course.id) {
+        @for (course of filteredCourses(); track course.id) {
           <div class="course-card" [class.inactive]="!course.isActive">
 
             <!-- BADGE INACTIVO (solo admin) -->

@@ -327,10 +327,21 @@
   font-size: 0.85rem;
   font-weight: 700;
   cursor: pointer;
-  transition: opacity 0.2s, transform 0.15s;
+  /* Second shadow layer is the "beat" ring — see :active below. */
+  transition: opacity var(--duration-glide) var(--ease-glide),
+              transform var(--duration-beat) var(--ease-beat),
+              box-shadow var(--duration-beat) var(--ease-beat);
+  box-shadow: 0 0 0 14px rgba(74,222,128,0);
 }
 
 .btn-enroll:hover:not(:disabled) { opacity: 0.9; transform: translateY(-1px); }
+
+.btn-enroll:active:not(:disabled) {
+  transform: scale(0.95);
+  box-shadow: 0 0 0 0 rgba(74,222,128,0.55);
+  transition-duration: var(--duration-press);
+  transition-timing-function: var(--ease-press);
+}
 
 .btn-enroll:disabled {
   background: rgba(255,255,255,0.08);
@@ -358,12 +369,18 @@
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
-  transition: border-color 0.2s, background 0.2s;
+  transition: border-color var(--duration-glide) var(--ease-glide), background var(--duration-glide) var(--ease-glide), transform var(--duration-beat) var(--ease-beat);
 }
 
 .btn-details:hover {
   border-color: rgba(74,222,128,0.5);
   background: rgba(74,222,128,0.07);
+}
+
+.btn-details:active {
+  transform: scale(0.95);
+  transition-duration: var(--duration-press);
+  transition-timing-function: var(--ease-press);
 }
 
 /* ---- ADMIN ACTIONS ---- */
@@ -387,7 +404,15 @@
   font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
-  transition: opacity 0.2s;
+  transition: opacity var(--duration-glide) var(--ease-glide), transform var(--duration-beat) var(--ease-beat);
+}
+
+.btn-admin-edit:active,
+.btn-admin-toggle:active,
+.btn-admin-delete:active {
+  transform: scale(0.94);
+  transition-duration: var(--duration-press);
+  transition-timing-function: var(--ease-press);
 }
 
 .btn-admin-edit {
@@ -461,4 +486,35 @@
   .courses-hero { padding: 40px 20px 32px; }
   .courses-hero h1 { font-size: 1.8rem; }
   .courses-grid { padding: 20px 16px; gap: 16px; grid-template-columns: 1fr; }
+  .filters-bar { flex-direction: column; align-items: flex-start; }
+  .filter-field { width: 100%; }
+}
+
+/* ---- FILTROS ---- */
+.filters-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 16px 24px;
+  background: #fff;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.filter-field {
+  width: 220px;
+}
+
+.filter-count {
+  font-size: 0.85rem;
+  color: #666;
+  margin-left: 4px;
+}
+
+.create-btn {
+  margin-left: auto;
+}
+
+.clear-btn {
+  height: 40px;
 }

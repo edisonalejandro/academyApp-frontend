@@ -75,4 +75,11 @@ export class StudentService {
     const request: StudentCategoryUpdateRequest = { category };
     return this.http.patch<StudentDTO>(`${this.apiUrl}/${id}/category`, request);
   }
+
+  /**
+   * Actualiza el perfil propio del alumno autenticado (datos personales y preferencias)
+   */
+  updateMyProfile(data: Partial<StudentDTO>): Observable<StudentDTO> {
+    return this.http.patch<StudentDTO>(`${this.apiUrl}/me`, data);
+  }
 }

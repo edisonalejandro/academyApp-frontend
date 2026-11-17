@@ -37,7 +37,7 @@ import { LoginRequest } from '../../../core/models';
               <mat-icon class="logo-icon">school</mat-icon>
               Iniciar Sesión
             </mat-card-title>
-            <mat-card-subtitle>Estilo D Mua</mat-card-subtitle>
+            <mat-card-subtitle>Estilo D MuA</mat-card-subtitle>
           </mat-card-header>
 
           <mat-card-content>
@@ -105,6 +105,11 @@ import { LoginRequest } from '../../../core/models';
           </mat-card-content>
 
           <mat-card-actions class="login-actions">
+            <div class="forgot-link">
+              <a routerLink="/auth/forgot-password" mat-button color="primary">
+                ¿Olvidaste tu contraseña?
+              </a>
+            </div>
             <div class="register-link">
               <span>¿No tienes cuenta?</span>
               <a routerLink="/auth/register" mat-button color="accent">
@@ -189,7 +194,8 @@ import { LoginRequest } from '../../../core/models';
     .login-actions {
       margin-top: 16px;
       display: flex;
-      justify-content: center;
+      flex-direction: column;
+      align-items: center;
     }
 
     .register-link {
@@ -197,6 +203,10 @@ import { LoginRequest } from '../../../core/models';
       align-items: center;
       gap: 8px;
       font-size: 14px;
+    }
+
+    .forgot-link {
+      margin-bottom: 4px;
     }
 
     @media (max-width: 480px) {

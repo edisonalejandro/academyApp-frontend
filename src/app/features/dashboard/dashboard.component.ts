@@ -11,7 +11,9 @@ import { Router } from '@angular/router';
 
 import { AuthService } from '../../core/services/auth.service';
 import { DashboardService } from '../../core/services/dashboard.service';
-import { DashboardSummary, JwtResponse } from '../../core/models';
+import { EnrollmentService } from '../../core/services/enrollment.service';
+import { AttendanceService } from '../../core/services/attendance.service';
+import { DashboardSummary, JwtResponse, EnrollmentSummaryResponse } from '../../core/models';
 
 @Component({
   selector: 'app-dashboard',
@@ -32,6 +34,8 @@ import { DashboardSummary, JwtResponse } from '../../core/models';
 export class DashboardComponent implements OnInit {
   public authService = inject(AuthService);
   private dashboardService = inject(DashboardService);
+  private enrollmentService = inject(EnrollmentService);
+  private attendanceService = inject(AttendanceService);
   private router = inject(Router);
 
   currentUser: () => JwtResponse | null;
@@ -39,6 +43,10 @@ export class DashboardComponent implements OnInit {
   stats: DashboardSummary | null = null;
   statsLoading = false;
   statsError = false;
+
+  // Métricas del estudiante
+  studentSummary: EnrollmentSummaryResponse | null = null;
+  studentAttendanceRate: number | null = null;
 
   constructor() {
     this.currentUser = () => this.authService.currentUser();
@@ -49,6 +57,8 @@ export class DashboardComponent implements OnInit {
       this.loadAdminStats();
     } else if (this.authService.isTeacher()) {
       this.loadQuickStats();
+    } else if (this.authService.isStudent()) {
+      this.loadStudentMetrics();
     }
   }
 
@@ -81,6 +91,10 @@ export class DashboardComponent implements OnInit {
     this.router.navigate(['/pricing']);
   }
 
+  navigateToEnrollments(): void {
+    this.router.navigate(['/enrollments']);
+  }
+
   // Navegación para Teacher
   navigateToClasses(): void {
     this.router.navigate(['/classes']);
@@ -97,6 +111,18 @@ export class DashboardComponent implements OnInit {
 
   navigateToMyPayments(): void {
     this.router.navigate(['/my-payments']);
+  }
+
+  navigateToMyAttendance(): void {
+    this.router.navigate(['/my-attendance']);
+  }
+
+  navigateToProfile(): void {
+    this.router.navigate(['/profile']);
+  }
+
+  navigateToCourses(): void {
+    this.router.navigate(['/courses']);
   }
 
   // Navegación común
@@ -131,6 +157,17 @@ export class DashboardComponent implements OnInit {
         this.statsError = true;
         this.statsLoading = false;
       }
+    });
+  }
+
+  private loadStudentMetrics(): void {
+    this.enrollmentService.getMySummary().subscribe({
+      next: (summary) => { this.studentSummary = summary; },
+      error: () => {}
+    });
+    this.attendanceService.getMyAttendanceRate().subscribe({
+      next: (res) => { this.studentAttendanceRate = res.attendanceRate; },
+      error: () => {}
     });
   }
 }

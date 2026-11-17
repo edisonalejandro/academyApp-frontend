@@ -2,7 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { EnrollmentDTO, EnrollmentSummaryResponse, EnrollmentCancelRequest } from '../models';
+import { EnrollmentDTO, EnrollmentSummaryResponse, EnrollmentCancelRequest, AdminEnrollmentRequest } from '../models';
 
 @Injectable({
   providedIn: 'root'
@@ -65,5 +65,19 @@ export class EnrollmentService {
    */
   reactivateEnrollment(id: number): Observable<EnrollmentDTO> {
     return this.http.patch<EnrollmentDTO>(`${this.apiUrl}/${id}/reactivate`, {});
+  }
+
+  /**
+   * Obtiene todas las inscripciones - requiere ADMIN
+   */
+  getAllEnrollments(): Observable<EnrollmentDTO[]> {
+    return this.http.get<EnrollmentDTO[]>(this.apiUrl);
+  }
+
+  /**
+   * Crea una inscripción directa - requiere ADMIN
+   */
+  createDirectEnrollment(request: AdminEnrollmentRequest): Observable<EnrollmentDTO> {
+    return this.http.post<EnrollmentDTO>(this.apiUrl, request);
   }
 }

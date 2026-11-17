@@ -87,4 +87,13 @@ export class UserService {
   toggleUserStatus(id: number): Observable<UserDTO> {
     return this.http.patch<UserDTO>(`${this.baseUrl}/${id}/toggle-status`, {});
   }
+
+  /**
+   * POST /api/uploads/profile-photo - Subir foto de perfil del usuario autenticado
+   */
+  uploadProfilePhoto(file: File): Observable<{ url: string }> {
+    const form = new FormData();
+    form.append('file', file);
+    return this.http.post<{ url: string }>(`${environment.apiUrl}/uploads/profile-photo`, form);
+  }
 }

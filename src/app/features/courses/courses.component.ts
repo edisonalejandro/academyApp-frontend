@@ -1,5 +1,6 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -10,12 +11,13 @@ import { MatBadgeModule } from '@angular/material/badge';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatSelectModule } from '@angular/material/select';
+import { MatFormFieldModule } from '@angular/material/form-field';
 import { CourseService } from '../../core/services/course.service';
 import { AuthService } from '../../core/services/auth.service';
 import { CourseDTO, DanceType, DanceLevel, CreateCourseDTO, UpdateCourseDTO } from '../../core/models';
 import { CourseFormComponent } from './course-form/course-form.component';
 import { CourseDetailsComponent } from './course-details/course-details.component';
-import { CourseEnrollmentComponent } from './course-enrollment/course-enrollment.component';
 
 @Component({
   selector: 'app-courses',
@@ -31,7 +33,9 @@ import { CourseEnrollmentComponent } from './course-enrollment/course-enrollment
     MatBadgeModule,
     MatDialogModule,
     MatSnackBarModule,
-    MatTooltipModule
+    MatTooltipModule,
+    MatSelectModule,
+    MatFormFieldModule
   ],
   templateUrl: './courses.component.html',
   styleUrl: './courses.component.css'
@@ -41,10 +45,32 @@ export class CoursesComponent implements OnInit {
   public authService = inject(AuthService);
   private dialog = inject(MatDialog);
   private snackBar = inject(MatSnackBar);
+  private router = inject(Router);
   
   courses = signal<CourseDTO[]>([]);
   isLoading = signal(true);
   error = signal<string | null>(null);
+
+  // Filtros
+  filterDanceType = signal<DanceType | ''>('');
+  filterLevel = signal<DanceLevel | ''>('');
+
+  readonly danceTypes = Object.values(DanceType);
+  readonly danceLevels = Object.values(DanceLevel);
+
+  filteredCourses = computed(() => {
+    let list = this.courses();
+    const type = this.filterDanceType();
+    const level = this.filterLevel();
+    if (type) list = list.filter(c => c.danceType === type);
+    if (level) list = list.filter(c => c.level === level);
+    return list;
+  });
+
+  clearFilters(): void {
+    this.filterDanceType.set('');
+    this.filterLevel.set('');
+  }
 
   ngOnInit(): void {
     this.loadCourses();
@@ -205,24 +231,7 @@ export class CoursesComponent implements OnInit {
   }
 
   openEnrollmentDialog(course: CourseDTO): void {
-    const dialogRef = this.dialog.open(CourseEnrollmentComponent, {
-      width: '1000px',
-      maxHeight: '98vh',
-      disableClose: true,
-      data: { course }
-    });
-
-    dialogRef.afterClosed().subscribe(result => {
-      if (result?.success) {
-        this.snackBar.open('¡Inscripción completada exitosamente!', 'Cerrar', {
-          duration: 5000,
-          horizontalPosition: 'end',
-          verticalPosition: 'top',
-          panelClass: ['success-snackbar']
-        });
-        this.loadCourses(); // Recargar para actualizar cupos disponibles
-      }
-    });
+    this.router.navigate(['/checkout', course.id]);
   }
 
   getDanceTypeEmoji(danceType: DanceType): string {

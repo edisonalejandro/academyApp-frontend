@@ -11,3 +11,5 @@ export * from './enrollment.service';
 export * from './class-session.service';
 export * from './attendance.service';
 export * from './dashboard.service';
+export * from './report.service';
+export * from './teacher.service';

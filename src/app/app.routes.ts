@@ -21,6 +21,14 @@ export const routes: Routes = [
         loadComponent: () => import('./features/auth/register/register.component').then(c => c.RegisterComponent)
       },
       {
+        path: 'forgot-password',
+        loadComponent: () => import('./features/auth/forgot-password/forgot-password.component').then(c => c.ForgotPasswordComponent)
+      },
+      {
+        path: 'reset-password',
+        loadComponent: () => import('./features/auth/reset-password/reset-password.component').then(c => c.ResetPasswordComponent)
+      },
+      {
         path: '',
         redirectTo: 'login',
         pathMatch: 'full'
@@ -36,6 +44,11 @@ export const routes: Routes = [
     path: 'courses',
     loadComponent: () => import('./features/courses/courses.component').then(c => c.CoursesComponent)
     // Público - todos pueden ver el catálogo de cursos
+  },
+  {
+    path: 'profesores/:id',
+    loadComponent: () => import('./features/teachers/teacher-profile/teacher-profile.component').then(c => c.TeacherProfileComponent)
+    // Público - ficha del profesor
   },
   {
     path: 'usuarios',
@@ -88,11 +101,36 @@ export const routes: Routes = [
     canActivate: [studentGuard],
     loadComponent: () => import('./features/students/my-classes/my-classes.component').then(c => c.MyClassesComponent)
   },
-  //{
-  //  path: 'my-payments',
-  //  canActivate: [studentGuard],
-  //  loadChildren: () => import('./features/student/student.routes').then(r => r.studentRoutes)
-  //},
+  {
+    path: 'my-payments',
+    canActivate: [studentGuard],
+    loadComponent: () => import('./features/students/my-payments/my-payments.component').then(c => c.MyPaymentsComponent)
+  },
+  {
+    path: 'profile',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/profile/profile.component').then(c => c.ProfileComponent)
+  },
+  {
+    path: 'my-attendance',
+    canActivate: [studentGuard],
+    loadComponent: () => import('./features/students/my-attendance/my-attendance.component').then(c => c.MyAttendanceComponent)
+  },
+  {
+    path: 'enrollments',
+    canActivate: [adminGuard],
+    loadComponent: () => import('./features/students/enrollment-management/enrollment-management.component').then(c => c.EnrollmentManagementComponent)
+  },
+  {
+    path: 'checkout/webpay-result',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/payments/webpay-result/webpay-result.component').then(c => c.WebpayResultComponent)
+  },
+  {
+    path: 'checkout/:courseId',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/payments/checkout/checkout.component').then(c => c.PaymentCheckoutComponent)
+  },
   {
     path: '**',
     redirectTo: '/dashboard'

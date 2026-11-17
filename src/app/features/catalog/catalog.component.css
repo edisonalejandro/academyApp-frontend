@@ -87,9 +87,17 @@
   color: #aaa;
   font-size: 0.85rem;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: border-color var(--duration-glide) var(--ease-glide),
+              color var(--duration-glide) var(--ease-glide),
+              background-color var(--duration-glide) var(--ease-glide),
+              transform var(--duration-beat) var(--ease-beat);
 }
 .filter-btn:hover { border-color: #c8a97e; color: #c8a97e; }
+.filter-btn:active {
+  transform: scale(0.94);
+  transition-duration: var(--duration-press);
+  transition-timing-function: var(--ease-press);
+}
 .filter-btn.active {
   background: #c8a97e;
   border-color: #c8a97e;
@@ -109,11 +117,16 @@
   text-decoration: none;
   font-size: 0.9rem;
   font-weight: 600;
-  transition: all 0.2s;
+  transition: background-color var(--duration-glide) var(--ease-glide), transform var(--duration-beat) var(--ease-beat);
   white-space: nowrap;
 }
 .cart-link svg { width: 20px; }
 .cart-link:hover { background: rgba(200,169,126,0.1); }
+.cart-link:active {
+  transform: scale(0.95);
+  transition-duration: var(--duration-press);
+  transition-timing-function: var(--ease-press);
+}
 .cart-badge {
   background: #c8a97e;
   color: #0d0d1a;
@@ -252,9 +265,17 @@
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: border-color var(--duration-glide) var(--ease-glide),
+              color var(--duration-glide) var(--ease-glide),
+              background-color var(--duration-glide) var(--ease-glide),
+              transform var(--duration-beat) var(--ease-beat);
 }
 .size-btn:hover { border-color: #c8a97e; color: #c8a97e; }
+.size-btn:active {
+  transform: scale(0.92);
+  transition-duration: var(--duration-press);
+  transition-timing-function: var(--ease-press);
+}
 .size-btn.selected {
   background: #c8a97e;
   border-color: #c8a97e;
@@ -321,9 +342,14 @@
   color: #ccc;
   font-size: 1rem;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background var(--duration-glide) var(--ease-glide), color var(--duration-glide) var(--ease-glide), transform var(--duration-beat) var(--ease-beat);
 }
 .qty-control button:hover { background: rgba(200,169,126,0.15); color: #c8a97e; }
+.qty-control button:active {
+  transform: scale(0.88);
+  transition-duration: var(--duration-press);
+  transition-timing-function: var(--ease-press);
+}
 .qty-control span {
   padding: 0 12px;
   color: #f0f0f0;
@@ -347,10 +373,20 @@
   font-weight: 700;
   font-size: 0.85rem;
   cursor: pointer;
-  transition: all 0.2s;
+  /* Second shadow layer is the "beat" ring — see :active below. */
+  transition: transform var(--duration-beat) var(--ease-beat),
+              box-shadow var(--duration-beat) var(--ease-beat),
+              background-color var(--duration-glide) var(--ease-glide);
+  box-shadow: 0 0 0 14px rgba(200,169,126,0);
 }
 .btn-add-cart svg { width: 16px; }
-.btn-add-cart:hover { transform: scale(1.03); box-shadow: 0 4px 15px rgba(200,169,126,0.4); }
+.btn-add-cart:hover { transform: scale(1.03); box-shadow: 0 4px 15px rgba(200,169,126,0.4), 0 0 0 14px rgba(200,169,126,0); }
+.btn-add-cart:active {
+  transform: scale(0.96);
+  box-shadow: 0 0 0 0 rgba(200,169,126,0.55);
+  transition-duration: var(--duration-press);
+  transition-timing-function: var(--ease-press);
+}
 .btn-add-cart:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
 .btn-add-cart.success {
   background: linear-gradient(135deg, #2ecc71, #27ae60);
@@ -394,6 +430,12 @@
   color: #0d0d1a;
   font-weight: 700;
   cursor: pointer;
+  transition: transform var(--duration-beat) var(--ease-beat);
+}
+.error-container button:active {
+  transform: scale(0.95);
+  transition-duration: var(--duration-press);
+  transition-timing-function: var(--ease-press);
 }
 
 .spinner {
@@ -431,9 +473,14 @@
   font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s, border-color 0.2s;
+  transition: background var(--duration-glide) var(--ease-glide), border-color var(--duration-glide) var(--ease-glide), transform var(--duration-beat) var(--ease-beat);
 }
 .btn-admin-edit-product:hover {
   background: rgba(251,191,36,0.15);
   border-color: rgba(251,191,36,0.45);
+}
+.btn-admin-edit-product:active {
+  transform: scale(0.96);
+  transition-duration: var(--duration-press);
+  transition-timing-function: var(--ease-press);
 }

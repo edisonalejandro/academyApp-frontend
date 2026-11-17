@@ -9,7 +9,8 @@ import {
   FlexiblePriceResponse,
   PriceByRuleResponse,
   StudentCategory,
-  PricingCalculationDTO
+  PricingCalculationDTO,
+  WebpayInitResponseDTO
 } from '../models';
 
 @Injectable({
@@ -84,6 +85,14 @@ export class PaymentService {
    */
   getPaymentStatus(paymentCode: string): Observable<PaymentResponseDTO> {
     return this.http.get<PaymentResponseDTO>(`${this.baseUrl}/status/${paymentCode}`);
+  }
+
+  /**
+   * POST /api/payments/webpay/init - Iniciar transacción Webpay Plus
+   * Requiere autenticación: STUDENT o ADMIN
+   */
+  initWebpayTransaction(request: PaymentRequestDTO): Observable<WebpayInitResponseDTO> {
+    return this.http.post<WebpayInitResponseDTO>(`${this.baseUrl}/webpay/init`, request);
   }
 
   /**

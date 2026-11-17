@@ -22,6 +22,10 @@ FROM nginx:1.27-alpine AS runtime
 # Reemplazar configuración por defecto con la del proyecto
 COPY --from=builder /app/dist/academy-app-frontend/browser/ /usr/share/nginx/html/
 
+# Angular 19 SSR genera index.csr.html como entry point del SPA (client-side).
+# Nginx necesita index.html, así que lo reemplazamos con el generado por Angular.
+RUN cp /usr/share/nginx/html/index.csr.html /usr/share/nginx/html/index.html
+
 # Copiar configuración Nginx (SPA routing + security headers + gzip)
 COPY nginx/default.conf /etc/nginx/conf.d/default.conf
 

@@ -84,4 +84,18 @@ export class AttendanceService {
     const params = new HttpParams().set('minPercentage', minPercentage.toString());
     return this.http.get<LowAttendanceStudent[]>(`${this.apiUrl}/low-attendance`, { params });
   }
+
+  /**
+   * Obtiene el historial de asistencias del alumno autenticado
+   */
+  getMyAttendances(): Observable<AttendanceDTO[]> {
+    return this.http.get<AttendanceDTO[]>(`${this.apiUrl}/me`);
+  }
+
+  /**
+   * Obtiene el porcentaje de asistencia del alumno autenticado
+   */
+  getMyAttendanceRate(): Observable<{ email: string; attendanceRate: number }> {
+    return this.http.get<{ email: string; attendanceRate: number }>(`${this.apiUrl}/me/rate`);
+  }
 }

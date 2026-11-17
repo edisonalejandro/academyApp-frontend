@@ -94,4 +94,11 @@ export class ClassSessionService {
   completeSession(id: number): Observable<ClassSessionDTO> {
     return this.http.patch<ClassSessionDTO>(`${this.apiUrl}/${id}/complete`, {});
   }
+
+  /**
+   * Obtiene las sesiones del profesor autenticado sin pasar su ID
+   */
+  getMySessions(): Observable<ClassSessionDTO[]> {
+    return this.http.get<ClassSessionDTO[]>(`${this.apiUrl}/my-sessions`);
+  }
 }

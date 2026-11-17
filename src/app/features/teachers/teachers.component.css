@@ -1,38 +1,36 @@
 .teachers-container {
-  min-height: calc(100vh - 80px);
-  padding: 2rem;
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-  margin-top: 80px;
+  min-height: calc(100vh - var(--header-height, 80px));
+  padding: var(--page-padding, 28px);
+  background: var(--page-bg, #f0f3f1);
+  margin-top: var(--header-height, 80px);
 }
 
 .header-section {
-  text-align: center;
-  margin-bottom: 3rem;
-  animation: fadeInDown 0.6s ease-out;
+  margin-bottom: 24px;
 }
 
 .page-title {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  font-size: 2.5rem;
+  gap: 12px;
+  font-size: 1.65rem;
   font-weight: 700;
-  color: #2d5a3d;
+  color: var(--text-primary, #1a2e20);
   margin: 0;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  letter-spacing: -0.3px;
 }
 
 .page-title mat-icon {
-  font-size: 3rem;
-  width: 3rem;
-  height: 3rem;
+  font-size: 1.9rem !important;
+  width: 1.9rem !important;
+  height: 1.9rem !important;
+  color: var(--brand-green, #2d5a3d);
 }
 
 .page-subtitle {
-  font-size: 1.2rem;
-  color: #666;
-  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+  color: var(--text-muted, #7a9484);
+  margin: 5px 0 0;
 }
 
 .loading-container,
@@ -57,24 +55,24 @@
 
 .teachers-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
-  gap: 2rem;
-  animation: fadeIn 0.8s ease-out;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 16px;
 }
 
 .teacher-card {
   height: 100%;
   display: flex;
   flex-direction: column;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  border-radius: 12px !important;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  box-shadow: var(--shadow-sm, 0 1px 3px rgba(0,0,0,0.07)) !important;
+  border-radius: var(--radius-lg, 14px) !important;
+  border: 1px solid var(--border, rgba(0,0,0,0.08)) !important;
   overflow: hidden;
 }
 
 .teacher-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 12px 24px rgba(45, 90, 61, 0.2);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md, 0 6px 18px rgba(0,0,0,0.10)) !important;
 }
 
 .avatar-container {
@@ -195,8 +193,7 @@ mat-card-actions button {
 
 @media (max-width: 768px) {
   .teachers-container {
-    padding: 1rem;
-    margin-top: 70px;
+    padding: 14px;
   }
 
   .page-title {
