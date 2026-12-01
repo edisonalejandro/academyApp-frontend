@@ -1,0 +1,56 @@
+<section id="ubicacion" class="location" aria-labelledby="ubicacion-title">
+	<div class="lp-container layout">
+		<div class="text">
+			<h2 id="ubicacion-title" class="lp-h2">Estamos en Linares</h2>
+			<p class="lp-lede">
+				Clases presenciales en Linares, Región del Maule. Te enviamos la dirección exacta
+				y los horarios cuando reservas tu clase.
+			</p>
+			<span class="cta" appMagnetic>
+				<a class="lp-btn lp-btn--outline" [href]="whatsappUrl" target="_blank" rel="noopener">
+					Escríbenos por WhatsApp<span class="sr-only"> (abre WhatsApp)</span>
+				</a>
+			</span>
+		</div>
+
+		<figure class="map-wrap">
+			<svg class="map" viewBox="0 0 420 520" role="img" aria-labelledby="map-title">
+				<title id="map-title">Mapa esquemático de la Región del Maule: Linares sobre la Ruta 5, al sur de Talca, con la cordillera de los Andes al oriente.</title>
+				<defs>
+					<pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
+						<circle cx="1.5" cy="1.5" r="1.1" class="dot"/>
+					</pattern>
+					<radialGradient id="glow" cx="50%" cy="50%" r="50%">
+						<stop offset="0%" class="glow-in"/>
+						<stop offset="100%" class="glow-out"/>
+					</radialGradient>
+				</defs>
+
+				<rect class="map-land" width="420" height="520" fill="url(#dots)"/>
+
+				<!-- Cordillera de los Andes -->
+				<path class="map-land andes" d="M420 0 L360 0 L372 40 L352 78 L376 118 L348 160 L370 206 L344 250 L366 296 L340 340 L362 384 L338 430 L358 476 L344 520 L420 520 Z"/>
+				<text class="map-label label-soft" x="392" y="300" transform="rotate(90 392 300)" text-anchor="middle">Cordillera de los Andes</text>
+
+				<!-- Ruta 5 Sur -->
+				<path class="map-road" d="M206 0 C200 110 220 200 212 280 S194 430 204 520"/>
+				<text class="map-label label-soft" x="224" y="44">Ruta 5 Sur</text>
+
+				<!-- Ciudades de referencia -->
+				<g class="pin-city">
+					<circle cx="207" cy="96" r="5"/>
+					<text class="map-label" x="190" y="100" text-anchor="end">Talca</text>
+				</g>
+
+				<!-- Linares -->
+				<g class="pin-home">
+					<circle cx="212" cy="276" r="64" fill="url(#glow)"/>
+					<circle class="pulse" cx="212" cy="276" r="16"/>
+					<circle class="home-dot" cx="212" cy="276" r="9"/>
+					<text class="map-label label-home" x="238" y="270">Linares</text>
+					<text class="map-label label-home-sub" x="238" y="292">Estilo D' MuA</text>
+				</g>
+			</svg>
+		</figure>
+	</div>
+</section>

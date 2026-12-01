@@ -1,0 +1,102 @@
+.nav {
+	position: fixed;
+	inset: 16px var(--gutter) auto;
+	z-index: 50;
+	display: flex;
+	justify-content: center;
+	pointer-events: none;
+}
+
+.pill {
+	pointer-events: auto;
+	display: flex;
+	align-items: center;
+	gap: clamp(16px, 2.4vw, 36px);
+	width: min(100%, 980px);
+	padding: 8px 8px 8px 22px;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--c-black) 55%, transparent);
+	border: 1px solid color-mix(in srgb, var(--c-ivory) 12%, transparent);
+	backdrop-filter: blur(14px) saturate(140%);
+	-webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+.brand { display: flex; align-items: center; flex-shrink: 0; }
+.brand img { height: 34px; width: auto; display: block; }
+
+.links {
+	display: flex;
+	align-items: center;
+	gap: clamp(14px, 2vw, 28px);
+	margin: 0 auto;
+	padding: 0;
+	list-style: none;
+	font-size: 0.9rem;
+}
+.links a { color: color-mix(in srgb, var(--c-ivory) 82%, transparent); }
+.links a:hover { color: var(--c-ivory); }
+.links-account {
+	padding-left: clamp(14px, 2vw, 28px);
+	border-left: 1px solid color-mix(in srgb, var(--c-ivory) 16%, transparent);
+}
+
+.cta { display: inline-block; flex-shrink: 0; }
+
+.menu {
+	display: none;
+	position: relative;
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	border: 1px solid color-mix(in srgb, var(--c-ivory) 18%, transparent);
+	background: transparent;
+	cursor: pointer;
+	flex-shrink: 0;
+}
+.menu-bar {
+	position: absolute;
+	left: 13px;
+	width: 18px;
+	height: 1.5px;
+	background: var(--c-ivory);
+	translate: 0 0;
+	rotate: 0deg;
+	transition: translate .4s var(--ease-out), rotate .4s var(--ease-out);
+}
+.bar-a { top: 18px; }
+.bar-b { top: 24px; }
+.is-open .bar-a { translate: 0 3px; rotate: 45deg; }
+.is-open .bar-b { translate: 0 -3px; rotate: -45deg; }
+
+@media (max-width: 899.98px) {
+	.nav { inset: 12px 12px auto; }
+	.pill { padding-left: 16px; gap: 10px; flex-wrap: wrap; border-radius: 28px; }
+	.brand { margin-right: auto; }
+	.brand img { height: 28px; }
+	.menu { display: block; }
+	.cta :where(a) { padding-inline: 16px; }
+
+	.links {
+		order: 3;
+		flex-basis: 100%;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0;
+		margin: 0;
+		display: none;
+		font-size: 1.15rem;
+	}
+	.is-open .links { display: flex; padding: 8px 8px 14px; }
+	.links li { width: 100%; }
+	.links a { display: block; padding: 12px 0; }
+	.links-account {
+		border-left: 0;
+		padding-left: 0;
+		border-top: 1px solid color-mix(in srgb, var(--c-ivory) 12%, transparent);
+		margin-top: 6px;
+	}
+}
+
+@media (max-width: 380px) {
+	.cta :where(a) { padding-inline: 12px; font-size: .82rem; }
+}

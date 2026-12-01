@@ -1,0 +1,33 @@
+<section id="camino" class="journey" aria-labelledby="camino-title">
+	<div class="lp-container head">
+		<h2 id="camino-title" class="lp-h2">De la primera clase a la pista</h2>
+		<p class="lp-lede">Así se ve el camino de quien empieza con nosotros. Cada etapa toma el tiempo que tú necesites.</p>
+	</div>
+
+	<div class="stage">
+		<ol class="scenes">
+			@for (s of scenes; track s.title; let i = $index) {
+				<li class="scene">
+					<figure class="scene-media">
+						<img [src]="s.image" [alt]="s.alt" width="1200" height="1500" loading="lazy" decoding="async">
+					</figure>
+					<div class="scene-text">
+						<span class="scene-num" aria-hidden="true">{{ pad(i + 1) }}</span>
+						<h3 class="scene-title">{{ s.title }}</h3>
+						<p class="scene-copy">{{ s.text }}</p>
+					</div>
+				</li>
+			}
+		</ol>
+
+		<div class="counter" aria-hidden="true">
+			<span class="counter-window">
+				<span class="counter-strip">
+					@for (s of scenes; track s.title; let i = $index) {<span>{{ pad(i + 1) }}</span>}
+				</span>
+			</span>
+			<span class="counter-total">/ {{ pad(scenes.length) }}</span>
+			<span class="progress"><span class="progress-bar"></span></span>
+		</div>
+	</div>
+</section>

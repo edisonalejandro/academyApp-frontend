@@ -1,0 +1,81 @@
+<section id="contacto" class="contact" aria-labelledby="contacto-title">
+	<div class="lp-container">
+		<h2 id="contacto-title" class="cta-title">
+			<span class="cta-line"><span class="cta-line-text">Ven a bailar.</span></span>
+			<span class="cta-line"><span class="cta-line-text">Lo demás</span></span>
+			<span class="cta-line"><span class="cta-line-text">se aprende.</span></span>
+		</h2>
+
+		<div class="layout">
+			<div class="aside">
+				<p class="lp-lede">Completa tus datos y te llevamos a WhatsApp con el mensaje listo para enviar. Respondemos con horarios y dirección.</p>
+				<dl class="info">
+					<div><dt>Valor</dt><dd>$3.500 por clase</dd></div>
+					<div><dt>WhatsApp</dt><dd><a class="lp-link" [href]="whatsappUrl" target="_blank" rel="noopener">+56 9 3384 2904</a></dd></div>
+					<div><dt>Email</dt><dd><a class="lp-link" href="mailto:contacto@estilodmua.cl">contacto&#64;estilodmua.cl</a></dd></div>
+					<div><dt>Atención</dt><dd>Lunes a viernes, 9:00 a 21:00</dd></div>
+				</dl>
+			</div>
+
+			<div class="card">
+				@if (sent()) {
+					<div class="success" role="status">
+						<svg class="success-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="M15 24.5l6 6 12-13"/></svg>
+						<h3 #successHeading class="success-title" tabindex="-1">Gracias, {{ sentName() }}.</h3>
+						<p>Abrimos WhatsApp con tu solicitud ya escrita. Envía el mensaje y te respondemos con horarios y dirección.</p>
+						<p class="success-alt">¿No se abrió? <a class="lp-link lp-link--gold" [href]="sentUrl()" target="_blank" rel="noopener">Abrir WhatsApp</a></p>
+						<button type="button" class="lp-link lp-link--gold reset" (click)="reset()">Hacer otra solicitud</button>
+					</div>
+				} @else {
+					<form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+						<div class="field">
+							<label for="cf-name">Nombre</label>
+							<input id="cf-name" type="text" formControlName="name" autocomplete="name"
+								[attr.aria-invalid]="!!error('name')" [attr.aria-describedby]="error('name') ? 'cf-name-err' : null">
+							@if (error('name'); as e) { <p class="err" id="cf-name-err">{{ e }}</p> }
+						</div>
+
+						<div class="row">
+							<div class="field">
+								<label for="cf-email">Email</label>
+								<input id="cf-email" type="email" formControlName="email" autocomplete="email" inputmode="email"
+									[attr.aria-invalid]="!!error('email')" [attr.aria-describedby]="error('email') ? 'cf-email-err' : null">
+								@if (error('email'); as e) { <p class="err" id="cf-email-err">{{ e }}</p> }
+							</div>
+							<div class="field">
+								<label for="cf-phone">Teléfono <span class="opt">(opcional)</span></label>
+								<input id="cf-phone" type="tel" formControlName="phone" autocomplete="tel" inputmode="tel" placeholder="+56 9"
+									[attr.aria-invalid]="!!error('phone')" [attr.aria-describedby]="error('phone') ? 'cf-phone-err' : null">
+								@if (error('phone'); as e) { <p class="err" id="cf-phone-err">{{ e }}</p> }
+							</div>
+						</div>
+
+						<fieldset class="field" [attr.aria-describedby]="error('interest') ? 'cf-interest-err' : null">
+							<legend>Me interesa</legend>
+							<div class="chips">
+								@for (opt of interests; track opt; let i = $index) {
+									<label class="chip">
+										<input type="radio" formControlName="interest" [value]="opt" [attr.id]="i === 0 ? 'cf-interest' : null">
+										<span>{{ opt }}</span>
+									</label>
+								}
+							</div>
+							@if (error('interest'); as e) { <p class="err" id="cf-interest-err">{{ e }}</p> }
+						</fieldset>
+
+						<div class="field">
+							<label for="cf-message">Mensaje <span class="opt">(opcional)</span></label>
+							<textarea id="cf-message" formControlName="message" rows="3" maxlength="500"></textarea>
+						</div>
+
+						<span class="submit-wrap" appMagnetic="0.2">
+							<button type="submit" class="lp-btn lp-btn--gold lp-btn--lg submit">
+								Reservar por WhatsApp
+							</button>
+						</span>
+					</form>
+				}
+			</div>
+		</div>
+	</div>
+</section>

@@ -1,0 +1,60 @@
+<section id="inicio" class="hero" aria-labelledby="hero-title">
+	<div class="media" aria-hidden="true">
+		<div class="media-inner">
+			<video
+				#video
+				class="video"
+				muted
+				loop
+				playsinline
+				preload="metadata"
+				poster="assets/images/landing/hero-poster.avif"
+			>
+				<!-- Móvil: versión 540p (2,6 MB en vez de 5,3 MB) -->
+				<source src="assets/videos/video-clase-Adrian2-mobile.mp4" type="video/mp4" media="(max-width: 899.98px)">
+				<source src="assets/videos/video-clase-Adrian2.mp4" type="video/mp4">
+			</video>
+		</div>
+		<div class="shade"></div>
+	</div>
+
+	<div class="content lp-container">
+		<p class="intro">Estilo D' MuA, academia de baile en Linares</p>
+
+		<h1 id="hero-title" class="title">
+			@for (line of lines; track line; let i = $index) {
+				<span class="line" [style.--i]="i"><span class="line-text">{{ line }}</span></span>
+			}
+		</h1>
+
+		<div class="foot">
+			<p class="lede">
+				Clases de salsa cubana y bachata para quienes nunca han bailado
+				y para quienes no quieren dejar de hacerlo.
+			</p>
+			<div class="actions">
+				<span appMagnetic>
+					<a class="lp-btn lp-btn--gold lp-btn--lg" href="#contacto" (click)="go($event)">Reserva tu clase</a>
+				</span>
+				<p class="price">$3.500 por clase</p>
+			</div>
+		</div>
+	</div>
+
+	<div class="controls">
+		<button type="button" class="ctrl" (click)="togglePlay()" [attr.aria-label]="paused() ? 'Reproducir video' : 'Pausar video'">
+			@if (paused()) {
+				<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+			} @else {
+				<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+			}
+		</button>
+		<button type="button" class="ctrl" (click)="toggleMute()" [attr.aria-label]="muted() ? 'Activar sonido' : 'Silenciar'">
+			@if (muted()) {
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor" stroke="none"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+			} @else {
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor" stroke="none"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+			}
+		</button>
+	</div>
+</section>

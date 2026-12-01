@@ -1,0 +1,32 @@
+<section id="nosotros" class="manifesto" aria-labelledby="nosotros-title">
+	<div class="lp-container">
+		<h2 id="nosotros-title" class="sr-only">Nosotros</h2>
+		<p class="statement">
+			@for (w of words; track $index) {<span class="word">{{ w }}</span>{{ ' ' }}}
+		</p>
+
+		<article class="teacher">
+			<figure class="teacher-photo">
+				<img
+					src="assets/images/profesor_AdrianMaturana.avif"
+					alt="Adrián Maturana, fundador y profesor de Estilo D' MuA"
+					width="600" height="750"
+					loading="lazy" decoding="async"
+				>
+			</figure>
+			<div class="teacher-body">
+				<h3 class="lp-h3">Quién te enseña</h3>
+				<p class="teacher-name">Adrián Maturana</p>
+				<p>
+					Adrián lleva toda una vida bailando. Ese camino, sumado a lo aprendido junto a
+					grandes profesores y profesoras, dio forma a su propio sello: el Estilo D' MuA.
+				</p>
+				<p>
+					Sus clases son cercanas, pacientes y pensadas para que todos disfruten aprender,
+					sin importar el nivel. Más de tres años formando bailarines y una comunidad de
+					más de 20 alumnos lo respaldan.
+				</p>
+			</div>
+		</article>
+	</div>
+</section>

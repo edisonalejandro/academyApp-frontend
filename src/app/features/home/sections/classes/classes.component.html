@@ -1,0 +1,79 @@
+<section id="clases" class="classes" aria-labelledby="clases-title">
+	<div class="lp-container">
+		<div class="intro">
+			<h2 id="clases-title" class="lp-h2">Clases</h2>
+			<p class="lp-lede">Dos estilos, un mismo método: paso a paso y con paciencia.</p>
+		</div>
+
+		<div class="tablist" role="tablist" aria-label="Estilos de baile" (keydown)="onKey($event)">
+			@for (d of dances; track d.id; let i = $index) {
+				<button
+					#tab
+					type="button"
+					role="tab"
+					class="tab"
+					[id]="'tab-' + d.id"
+					[attr.aria-selected]="active() === i"
+					[attr.aria-controls]="'panel-' + d.id"
+					[attr.tabindex]="active() === i ? 0 : -1"
+					(click)="select(i)"
+				>{{ d.name }}</button>
+			}
+		</div>
+
+		<div class="panel-wrap">
+			@for (d of dances; track d.id; let i = $index) {
+				@if (active() === i) {
+					<div class="panel" role="tabpanel" [id]="'panel-' + d.id" [attr.aria-labelledby]="'tab-' + d.id" tabindex="0">
+						<div class="info reveal">
+							<p class="summary">{{ d.summary }}</p>
+							<dl class="facts">
+								<div>
+									<dt>Valor</dt>
+									<dd class="fact-price">$3.500 <span>por clase</span></dd>
+								</div>
+								<div>
+									<dt>Formato</dt>
+									<dd>Clase grupal</dd>
+								</div>
+								<div>
+									<dt>Horarios</dt>
+									<dd><a class="lp-link lp-link--gold" href="#contacto" (click)="goContact($event)">Escríbenos y te los enviamos</a></dd>
+								</div>
+							</dl>
+						</div>
+
+						<figure class="diagram reveal">
+							<figcaption>
+								<span class="diagram-name">{{ d.stepName }}</span>
+								<span class="diagram-note">{{ d.stepNote }}</span>
+							</figcaption>
+							<ol class="beats">
+								@for (b of d.beats; track b.count; let j = $index) {
+									<li class="beat" [class.is-pause]="b.move === 'pause'" [style.--j]="j">
+										<span class="sr-only">{{ beatLabel(b) }}</span>
+										<svg viewBox="0 0 80 100" aria-hidden="true">
+											@for (f of ['L', 'R']; track f) {
+												<path
+													class="foot"
+													[class.is-active]="b.foot === f"
+													[class.is-tap]="b.foot === f && b.move === 'tap'"
+													[attr.d]="footPath"
+													[attr.transform]="footTransform($any(f), b)"
+												/>
+											}
+										</svg>
+										<span class="count" aria-hidden="true">{{ b.count }}</span>
+									</li>
+								}
+							</ol>
+							<p class="legend" aria-hidden="true">
+								<span class="legend-dot"></span> pie que se mueve
+							</p>
+						</figure>
+					</div>
+				}
+			}
+		</div>
+	</div>
+</section>

@@ -1,0 +1,58 @@
+.location {
+	padding-block: var(--s-section);
+	background:
+		radial-gradient(80% 90% at 75% 50%, color-mix(in srgb, var(--c-bottle) 75%, transparent), transparent 70%),
+		var(--c-carbon);
+	border-top: 1px solid color-mix(in srgb, var(--c-ivory) 8%, transparent);
+	overflow: hidden;
+}
+
+.layout {
+	display: grid;
+	grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+	gap: clamp(32px, 6vw, 96px);
+	align-items: center;
+}
+.text .lp-lede { margin: 0 0 36px; }
+.cta { display: inline-block; }
+
+.map-wrap { margin: 0; }
+.map { width: 100%; height: auto; display: block; max-height: 78vh; overflow: visible; }
+
+.dot { fill: color-mix(in srgb, var(--c-ivory) 10%, transparent); }
+.andes { fill: color-mix(in srgb, var(--c-bottle-2) 70%, transparent); stroke: color-mix(in srgb, var(--c-gold) 25%, transparent); stroke-width: 1; }
+.map-road {
+	fill: none;
+	stroke: color-mix(in srgb, var(--c-gold) 55%, transparent);
+	stroke-width: 2;
+	stroke-dasharray: 10 7;
+}
+
+.pin-city circle { fill: var(--c-ivory); }
+.home-dot { fill: var(--c-gold); }
+.pulse { fill: none; stroke: var(--c-gold); stroke-width: 1.5; transform-origin: 212px 276px; transform-box: view-box; }
+.glow-in { stop-color: var(--c-gold); stop-opacity: 0.35; }
+.glow-out { stop-color: var(--c-gold); stop-opacity: 0; }
+
+.map-label {
+	fill: color-mix(in srgb, var(--c-ivory) 80%, transparent);
+	font-family: var(--f-text);
+	font-size: 15px;
+}
+.label-soft { fill: color-mix(in srgb, var(--c-ivory) 50%, transparent); font-size: 12.5px; }
+.label-home { fill: var(--c-ivory); font-family: var(--f-display); font-size: 26px; letter-spacing: -0.01em; }
+.label-home-sub { fill: var(--c-gold-soft); font-size: 13px; }
+
+/* Pulso finito (3 veces): llama la atención sin quedar moviéndose para siempre */
+@media (prefers-reduced-motion: no-preference) {
+	.pulse { animation: pulse 2.2s var(--ease-out) 1.2s 3 both; }
+}
+@keyframes pulse {
+	from { transform: scale(1); opacity: 1; }
+	to { transform: scale(3.2); opacity: 0; }
+}
+
+@media (max-width: 899.98px) {
+	.layout { grid-template-columns: 1fr; }
+	.map { max-height: 70vh; }
+}

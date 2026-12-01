@@ -1,0 +1,36 @@
+<header class="nav" [class.is-open]="open()" (keydown.escape)="open.set(false)">
+	<nav class="pill" aria-label="Principal">
+		<a class="brand" href="#inicio" (click)="go($event, 'inicio')">
+			<img src="assets/images/logo_nuevo.avif" alt="Estilo D' MuA, inicio" width="495" height="164">
+		</a>
+
+		<ul class="links" id="nav-links">
+			@for (l of links; track l.id) {
+				<li><a class="lp-link" [href]="'#' + l.id" (click)="go($event, l.id)">{{ l.label }}</a></li>
+			}
+			<li class="links-account">
+				@if (auth.isAuthenticated()) {
+					<a class="lp-link" routerLink="/dashboard">Mi panel</a>
+				} @else {
+					<a class="lp-link" routerLink="/auth/login">Ingresar</a>
+				}
+			</li>
+		</ul>
+
+		<span class="cta" appMagnetic>
+			<a class="lp-btn lp-btn--gold" href="#contacto" (click)="go($event, 'contacto')">Reserva tu clase</a>
+		</span>
+
+		<button
+			type="button"
+			class="menu"
+			[attr.aria-expanded]="open()"
+			aria-controls="nav-links"
+			(click)="open.set(!open())"
+		>
+			<span class="sr-only">{{ open() ? 'Cerrar menú' : 'Abrir menú' }}</span>
+			<span class="menu-bar bar-a" aria-hidden="true"></span>
+			<span class="menu-bar bar-b" aria-hidden="true"></span>
+		</button>
+	</nav>
+</header>
