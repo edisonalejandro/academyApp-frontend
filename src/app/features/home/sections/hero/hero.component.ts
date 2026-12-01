@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, ElementRef, afterNextRender, inject, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, PLATFORM_ID, afterNextRender, inject, signal, viewChild } from '@angular/core';
+import { DOCUMENT, isPlatformServer } from '@angular/common';
 import { MotionService } from '../../motion/motion.service';
 import { MagneticDirective } from '../../motion/magnetic.directive';
 import { MQ, useMotion } from '../../motion/use-motion';
@@ -22,15 +23,39 @@ export class HeroComponent {
   /** El título se revela con CSS (no espera al chunk de GSAP). */
   readonly lines = ['Aprende salsa.', 'Baila bachata.', 'Vívelo.'];
 
+  /** Primer fotograma del video: es el LCP de la página. */
+  static readonly POSTER = 'assets/images/landing/hero-poster.avif';
+
   constructor() {
+    // Al prerenderizar "/", deja el póster precargado con prioridad alta en el
+    // <head> del HTML estático (solo en esta página, no en el resto de la app).
+    if (isPlatformServer(inject(PLATFORM_ID))) {
+      const doc = inject(DOCUMENT);
+      const link = doc.createElement('link');
+      link.setAttribute('rel', 'preload');
+      link.setAttribute('as', 'image');
+      link.setAttribute('type', 'image/avif');
+      link.setAttribute('href', HeroComponent.POSTER);
+      link.setAttribute('fetchpriority', 'high');
+      doc.head.appendChild(link);
+    }
+
     afterNextRender(() => {
       const v = this.video().nativeElement;
       v.muted = true;
       // Movimiento reducido: el video no arranca solo; se puede reproducir con el botón
       if (this.motion.reduced) {
         this.paused.set(true);
+        return;
+      }
+      // El video (1,5–3 MB) se pide recién cuando la página terminó de cargar,
+      // para no competir con el póster, las fuentes y el JS. Mientras tanto se
+      // ve el póster, que es su primer fotograma.
+      const start = () => v.play().catch(() => this.paused.set(true));
+      if (document.readyState === 'complete') {
+        setTimeout(start, 200);
       } else {
-        v.play().catch(() => this.paused.set(true));
+        window.addEventListener('load', () => setTimeout(start, 200), { once: true });
       }
     });
 
