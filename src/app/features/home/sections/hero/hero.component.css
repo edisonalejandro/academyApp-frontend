@@ -19,6 +19,11 @@
 	position: absolute;
 	inset: -3%;
 	transform: translateZ(0);
+	/* Póster = primer fotograma del video; queda debajo hasta que el video pinta */
+	background: var(--c-black) url('/assets/images/landing/hero-poster-desktop.avif') center / cover no-repeat;
+}
+@media (max-width: 899.98px) {
+	.media-inner { background-image: url('/assets/images/landing/hero-poster-mobile.avif'); }
 }
 .video {
 	width: 100%;

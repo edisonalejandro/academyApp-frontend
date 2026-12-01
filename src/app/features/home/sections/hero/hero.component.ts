@@ -23,21 +23,42 @@ export class HeroComponent {
   /** El título se revela con CSS (no espera al chunk de GSAP). */
   readonly lines = ['Aprende salsa.', 'Baila bachata.', 'Vívelo.'];
 
-  /** Primer fotograma del video: es el LCP de la página. */
-  static readonly POSTER = 'assets/images/landing/hero-poster.avif';
+  /** Primer fotograma de cada versión del video: es el LCP de la página. */
+  static readonly POSTERS = [
+    { href: 'assets/images/landing/hero-poster-mobile.avif', media: '(max-width: 899.98px)' },
+    { href: 'assets/images/landing/hero-poster-desktop.avif', media: '(min-width: 900px)' },
+  ];
+
+  /**
+   * Fuentes del video. Desktop usa un recorte horizontal (16:10) del master 4K,
+   * así toda la resolución va a la zona que se ve; móvil usa el cuadro vertical.
+   * Todas: tramo 4,0 s – 35,5 s del original (sin el título ni la placa final).
+   */
+  readonly sources = (['mobile', 'desktop'] as const).flatMap((size) => {
+    const media = size === 'mobile' ? '(max-width: 899.98px)' : null;
+    const base = `assets/videos/hero-${size}`;
+    return [
+      { src: `${base}.av1.mp4`, type: 'video/mp4; codecs="av01.0.08M.08, opus"', media },
+      { src: `${base}.hevc.mp4`, type: 'video/mp4; codecs="hvc1.1.6.L120.90, mp4a.40.2"', media },
+      { src: `${base}.h264.mp4`, type: 'video/mp4; codecs="avc1.640028, mp4a.40.2"', media },
+    ];
+  });
 
   constructor() {
     // Al prerenderizar "/", deja el póster precargado con prioridad alta en el
     // <head> del HTML estático (solo en esta página, no en el resto de la app).
     if (isPlatformServer(inject(PLATFORM_ID))) {
       const doc = inject(DOCUMENT);
-      const link = doc.createElement('link');
-      link.setAttribute('rel', 'preload');
-      link.setAttribute('as', 'image');
-      link.setAttribute('type', 'image/avif');
-      link.setAttribute('href', HeroComponent.POSTER);
-      link.setAttribute('fetchpriority', 'high');
-      doc.head.appendChild(link);
+      for (const p of HeroComponent.POSTERS) {
+        const link = doc.createElement('link');
+        link.setAttribute('rel', 'preload');
+        link.setAttribute('as', 'image');
+        link.setAttribute('type', 'image/avif');
+        link.setAttribute('href', p.href);
+        link.setAttribute('media', p.media);
+        link.setAttribute('fetchpriority', 'high');
+        doc.head.appendChild(link);
+      }
     }
 
     afterNextRender(() => {

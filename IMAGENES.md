@@ -7,8 +7,8 @@ generar reemplazos con Higgsfield.
 
 | Uso | Archivo | Origen |
 |---|---|---|
-| Hero (video) | `public/assets/videos/video-clase-Adrian2.mp4` + `-mobile.mp4` (540p) | Clase real |
-| Póster del hero | `public/assets/images/landing/hero-poster.avif` | Primer fotograma del video |
+| Hero (video) | `public/assets/videos/hero-{desktop,mobile}.{av1,hevc,h264}.mp4` | Clase real (master 4K en `media-originals/`, tramo 4,0–35,5 s) |
+| Póster del hero | `public/assets/images/landing/hero-poster-{desktop,mobile}.avif` | Primer fotograma de cada versión |
 | Camino 01, "Primer paso" | `public/assets/images/clase_salsa.avif` | Foto existente del sitio |
 | Camino 02, "El ritmo" | `public/assets/images/salsa.avif` | Foto existente del sitio |
 | Camino 03, "En pareja" | `public/assets/images/landing/camino-pareja.avif` | Fotograma del video de clase (t = 31 s) |
@@ -64,3 +64,15 @@ de la academia.
 2. Cambia la ruta `image` de la escena en
    `src/app/features/home/sections/journey/journey.component.ts` y ajusta su `alt`.
 3. Para el OG, actualiza `og:image` y `twitter:image` en `src/index.html`.
+
+## Cómo se generó el video del hero
+
+Desde `media-originals/assets/videos/video-clase-Adrian2.mov` (2160×3840, 60 fps):
+
+- Tramo `-ss 4.0 -to 35.5` (sin el título inicial ni la placa final del logo).
+- Filtro común: `hqdn3d=2:1.5:6:4.5`, 30 fps.
+- Desktop: `crop=2160:1350:0:1650` → 1600×1000 (zona visible en pantallas horizontales).
+- Móvil: cuadro completo → 900×1600.
+- AV1: `libsvtav1 -preset 4 -b:v 1700k` (desktop) / `1100k` (móvil) `-svtav1-params rc=1`, audio Opus 64k.
+- HEVC: `libx265 -preset slow -b:v 1800k` / `1150k` `-tag:v hvc1`, audio AAC 96k.
+- H.264: `libx264 -preset slow -tune film -crf 24 -maxrate 2800k` / `-crf 26 -maxrate 1400k`, audio AAC 96k.

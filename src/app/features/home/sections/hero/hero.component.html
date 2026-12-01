@@ -1,6 +1,10 @@
 <section id="inicio" class="hero" aria-labelledby="hero-title">
 	<div class="media" aria-hidden="true">
 		<div class="media-inner">
+			<!-- Sin póster: mientras el video no arranca se ve el fondo de .media-inner
+			     (póster vertical en móvil, horizontal en desktop, igual al 1er fotograma).
+			     Cada navegador toma el primer formato que puede reproducir:
+			     AV1 (Chrome/Firefox/Edge) → HEVC (Safari) → H.264 (cualquiera). -->
 			<video
 				#video
 				class="video"
@@ -8,11 +12,10 @@
 				loop
 				playsinline
 				preload="none"
-				poster="assets/images/landing/hero-poster.avif"
 			>
-				<!-- Móvil: versión 540p (2,6 MB en vez de 5,3 MB) -->
-				<source src="assets/videos/video-clase-Adrian2-mobile.mp4" type="video/mp4" media="(max-width: 899.98px)">
-				<source src="assets/videos/video-clase-Adrian2.mp4" type="video/mp4">
+				@for (s of sources; track s.src) {
+					<source [src]="s.src" [type]="s.type" [attr.media]="s.media">
+				}
 			</video>
 		</div>
 		<div class="shade"></div>
